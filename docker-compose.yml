@@ -1,0 +1,66 @@
+services:
+  chess-coach-backend:
+    build:
+      context: .
+      target: backend
+    container_name: chess-coach-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8004:8000"
+    volumes:
+      - ./backend:/app/backend:ro
+      - ./engine:/app/engine:ro
+      - ./models:/app/models:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - STOCKFISH_PATH=/usr/games/stockfish
+    env_file:
+      - backend/.env
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  chess-coach-frontend:
+    build:
+      context: .
+      target: runtime
+    container_name: chess-coach-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - chess-coach-backend
+    # Frontend is built into image, no volumes needed for production
+    # For dev, use the dev profile below
+
+  # Development profile with hot reload
+  chess-coach-dev:
+    build:
+      context: .
+      target: frontend-builder
+    container_name: chess-coach-dev
+    profiles:
+      - dev
+    ports:
+      - "127.0.0.1:5173:5173"
+      - "127.0.0.1:8004:8000"
+    volumes:
+      - ./frontend:/app/frontend
+      - ./backend:/app/backend:ro
+      - ./engine:/app/engine:ro
+      - ./models:/app/models:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VITE_API_URL=http://localhost:8004
+    command: >
+      sh -c "cd /app/frontend && npm run dev -- --host 0.0.0.0 &
+             cd /app/backend && uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+
+volumes:
+  chess-coach-data:
+  chess-coach-logs:
