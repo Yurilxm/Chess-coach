@@ -6,32 +6,40 @@
   "title": "Empate por Repetição",
   "objective": "Entender a regra da repetição tripla.",
   "estimatedMinutes": 5,
-  "explanation": "Se a mesma posição ocorrer 3 vezes no tabuleiro (com a mesma vez de jogar, mesmos direitos de roque e en passant), o jogo termina em empate por repetição tripla. Isso é muito usado quando se está perdendo.",
+  "explanation": "Se a **mesma posição aparece três vezes** (mesmas peças, mesma vez de jogar e mesmos direitos), a partida empata.\n\n**Xeque perpétuo:** é o jeito mais comum de usar a regra. Quem está perdendo dá xeques sem parar, o rei não consegue fugir, e a posição se repete.\n\n**Quando usar:** se você está pior, procure um xeque perpétuo. Se está melhor, tome cuidado para não permitir.",
   "demo": {
-    "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
+    "fen": "6k1/6p1/8/7Q/8/8/1q1r2PP/7K w - - 0 1",
     "moves": [
-      "h1h2",
-      "e8e7",
-      "h2h1",
-      "e7e8"
+      "h5e8",
+      "g8h7",
+      "e8h5",
+      "h7g8",
+      "h5e8",
+      "g8h7",
+      "e8h5",
+      "h7g8"
     ],
-    "description": "As peças dançam e a posição repete."
+    "description": "As brancas têm uma torre a menos, mas o rei preto só pode ir e voltar entre g8 e h7."
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
-      "prompt": "Mova a torre para h2.",
-      "expected": [
-        "h1h2"
+      "fen": "6k1/6p1/8/7Q/8/8/1q1r2PP/7K w - - 0 1",
+      "prompt": "Você tem uma torre a menos e está perto de levar mate. Salve a partida com xeque perpétuo.",
+      "solution": [
+        "h5e8",
+        "g8h7",
+        "e8h5",
+        "h7g8",
+        "h5e8"
       ],
-      "hint": "Volte a torre.",
-      "success": "Correto! A dança começou.",
-      "failure": "Mova para h2."
+      "hint": "Dê xeque de uma casa de onde você possa repetir.",
+      "success": "O rei não escapa dos xeques: empate por repetição.",
+      "failure": "Sem xeque, as pretas vencem."
     }
   ],
-  "summary": "Repetir 3 vezes = empate.",
+  "summary": "Três vezes a mesma posição = empate. O xeque perpétuo salva partidas perdidas.",
   "source": {
     "type": "original"
   }

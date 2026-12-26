@@ -6,7 +6,7 @@
   "title": "Oposição de Reis (Capablanca)",
   "objective": "Dominar a técnica de oposição no final de peões, conforme ensinado por Capablanca.",
   "estimatedMinutes": 10,
-  "explanation": "A oposição ocorre quando os reis ficam frente a frente com uma casa de distância. Quem não tem a vez (quem for forçado a se mover) perde a oposição e dá vantagem ao outro.\n\nEste conceito é a base de todos os finais de peões. Capablanca considerava este o primeiro passo para dominar os finais.",
+  "explanation": "Dois reis estão em **oposição** quando ficam frente a frente com uma casa entre eles. Quem **tem que jogar** está em desvantagem: precisa sair e deixar o outro rei passar.\n\n**Para ganhar:** com rei e peão contra rei, coloque o seu rei à frente do peão e tome a oposição.\n\n**Para empatar:** o defensor toma a oposição e não deixa o rei adversário avançar.",
   "demo": {
     "fen": "8/4k3/8/8/4K3/8/8/8 w - - 0 1",
     "moves": [
@@ -19,28 +19,44 @@
       "id": "ex1",
       "type": "move",
       "fen": "8/4k3/8/8/4K3/8/8/8 w - - 0 1",
-      "prompt": "Avance o Rei para e5 e tome a oposição.",
+      "prompt": "Tome a oposição: deixe os reis frente a frente, com uma casa entre eles e a vez das pretas.",
       "expected": [
         "e4e5"
       ],
-      "hint": "Vá para frente.",
-      "success": "Correto! Você tomou a oposição.",
-      "failure": "Mova para e5."
+      "hint": "O rei preto está em e7. Qual casa fica na mesma coluna, com uma casa de distância?",
+      "success": "Agora são as pretas que precisam ceder espaço.",
+      "failure": "Os reis precisam ficar na mesma coluna, com só uma casa entre eles."
     },
     {
       "id": "ex2",
       "type": "move",
-      "fen": "8/4k3/4K3/8/8/8/8/8 b - - 0 1",
-      "prompt": "As pretas estão sem espaço. Mova o Rei preto para e8.",
-      "expected": [
-        "e7e8"
+      "fen": "3k4/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "prompt": "O rei preto teve de ceder para o lado. Aproveite e leve o peão à promoção.",
+      "solution": [
+        "e6f7",
+        "d8d7",
+        "e5e6",
+        "d7d6",
+        "e6e7"
       ],
-      "hint": "Recue para a oitava fileira.",
-      "success": "Correto! O rei preto foi forçado a recuar.",
-      "failure": "Mova o rei preto para e8."
+      "hint": "Controle a casa de promoção com o seu rei.",
+      "success": "O rei protege todo o caminho do peão: ele vai promover.",
+      "failure": "Primeiro tire o rei da frente do peão, do lado oposto ao rei preto."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "3k4/8/8/4K3/4P3/8/8/8 b - - 0 1",
+      "prompt": "Agora defenda. De pretas, só um lance empata.",
+      "expected": [
+        "d8e7"
+      ],
+      "hint": "Tome você a oposição.",
+      "success": "Oposição! O rei branco não consegue avançar e a partida empata.",
+      "failure": "Assim o rei branco chega à 6ª fileira e ganha."
     }
   ],
-  "summary": "No final de peões, o posicionamento dos reis decide o jogo. A oposição é o conceito fundamental.",
+  "summary": "Frente a frente, quem joga cede. Tome a oposição para avançar ou para segurar o empate.",
   "source": {
     "type": "original",
     "inspiration": "Capablanca - Chess Fundamentals"

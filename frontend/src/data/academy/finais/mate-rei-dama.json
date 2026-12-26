@@ -6,35 +6,63 @@
   "title": "Mate com Rei e Dama",
   "objective": "Aprender a dar o mate básico usando a Dama.",
   "estimatedMinutes": 8,
-  "explanation": "Para dar mate com a Dama, você deve encurralar o Rei adversário na borda do tabuleiro, mantendo a Dama a uma distância de 'salto de cavalo' do Rei para evitar que ele a capture.",
+  "explanation": "A dama sozinha **não dá mate**: ela precisa do rei. Faça em três passos:\n\n**1. Prenda:** use a dama para cortar o rei adversário em uma fileira ou coluna da borda, sempre longe do alcance dele.\n**2. Aproxime:** traga o seu rei, sem mexer na dama.\n**3. Mate:** com o seu rei por perto, encoste a dama protegida.\n\n**Cuidado:** se o rei adversário ficar sem lances e sem xeque, é afogamento. Confira sempre se ele ainda tem uma casa livre.",
   "demo": {
-    "fen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+    "fen": "4k3/8/8/8/3K4/8/8/1Q6 w - - 0 1",
     "moves": [
-      "d1d8",
-      "e8f7",
-      "d8d7",
-      "f7f6",
-      "d7d6",
-      "f6f7",
-      "e1e2"
+      "b1b7",
+      "e8d8",
+      "d4e5",
+      "d8e8",
+      "e5e6",
+      "e8d8",
+      "b7d7"
     ],
-    "description": "A Dama corta o tabuleiro em diagonais."
+    "description": "A dama prende o rei na 8ª fileira, o rei branco se aproxima e a dama protegida dá mate.",
+    "result": "checkmate"
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
-      "prompt": "Mova a Dama para d8 (cortando a oitava fileira).",
+      "fen": "4k3/8/8/8/3K4/8/8/1Q6 w - - 0 1",
+      "prompt": "Passo 1: prenda o rei preto na 8ª fileira.",
       "expected": [
-        "d1d8"
+        "b1b7",
+        "b1h7"
       ],
-      "hint": "Suba a Dama toda.",
-      "success": "Correto! O rei preto está preso.",
-      "failure": "Mova para d8."
+      "hint": "Qual fileira a dama precisa controlar para ele não descer?",
+      "success": "O rei só pode andar pela 8ª fileira. Agora traga o seu rei.",
+      "failure": "O rei preto ainda consegue sair da borda."
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "3k4/1Q6/8/4K3/8/8/8/8 w - - 0 1",
+      "prompt": "Passo 2: aproxime o seu rei para apoiar a dama.",
+      "expected": [
+        "e5e6",
+        "e5d6"
+      ],
+      "hint": "A dama já faz o trabalho dela. O rei deve chegar à 6ª fileira.",
+      "success": "Agora o mate está a um lance de distância.",
+      "failure": "Não mexa na dama: traga o rei para perto do rei preto."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "4k3/1Q6/3K4/8/8/8/8/8 w - - 0 1",
+      "prompt": "Passo 3: dê o mate.",
+      "solution": [
+        "b7e7"
+      ],
+      "hint": "Encoste a dama em uma casa protegida pelo seu rei, ou use a 8ª fileira.",
+      "success": "Mate! Rei e dama trabalhando juntos.",
+      "failure": "Esse lance não dá mate.",
+      "result": "checkmate"
     }
   ],
-  "summary": "Empurre o rei para a borda e dê o mate.",
+  "summary": "Prenda na borda, aproxime o rei e só então dê o mate.",
   "source": {
     "type": "original"
   }

@@ -6,27 +6,57 @@
   "title": "Afogamento (Stalemate)",
   "objective": "Aprender quando o jogo termina em empate por falta de lances.",
   "estimatedMinutes": 5,
-  "explanation": "O afogamento ocorre quando o jogador da vez **não tem nenhum lance legal**, mas o Rei **não está em xeque**.\n\nNeste caso, o jogo termina em **Empate** imediatamente. É muito comum iniciantes acidentalmente afogarem o adversário quando estão ganhando por muito material.",
+  "explanation": "Afogamento (stalemate) acontece quando o jogador da vez **não está em xeque**, mas também **não tem nenhum lance legal**. A partida termina empatada na hora.\n\n**Por que importa:** quem está ganhando pode jogar fora a vitória, e quem está perdendo pode se salvar.\n\n**Como evitar:** com vantagem grande, antes de cada lance pergunte: \"depois disso, o adversário ainda pode jogar?\" Se a resposta for não e ele não estiver em xeque, escolha outro lance.",
   "demo": {
-    "fen": "k7/2K5/1Q6/8/8/8/8/8 b - - 0 1",
-    "moves": [],
-    "description": "O Rei preto não tem para onde ir e não está em xeque. Empate!"
+    "fen": "7k/8/8/6Q1/8/8/8/4K3 w - - 0 1",
+    "moves": [
+      "g5g6"
+    ],
+    "description": "A dama tira as três casas de fuga (g7, g8 e h7) sem dar xeque. As pretas não podem jogar: empate.",
+    "result": "stalemate"
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "k7/2K5/1Q6/8/8/8/8/8 w - - 0 1",
-      "prompt": "Mova a Dama de b6 para c6. Isso deixará o Rei preto sem movimentos (Afogamento).",
-      "expected": [
-        "b6c6"
+      "fen": "7k/8/8/6Q1/8/8/8/4K3 w - - 0 1",
+      "prompt": "Conheça a armadilha: encontre o lance de dama que afoga o rei preto.",
+      "solution": [
+        "g5g6"
       ],
-      "hint": "A Dama vai para c6.",
-      "success": "Correto! O Rei preto não tem para onde ir e não está em xeque.",
-      "failure": "Mova a Dama para c6."
+      "hint": "O rei preto só pode ir para g7, g8 e h7. De qual casa a dama controla as três sem dar xeque?",
+      "success": "Isso é afogamento: sem xeque e sem lances legais. Com dama a mais, você acabou de empatar.",
+      "failure": "Depois desse lance o rei preto ainda tem para onde ir, ou está em xeque.",
+      "result": "stalemate"
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+      "prompt": "Agora ganhe de verdade: dê xeque-mate em 1 lance, sem afogar.",
+      "solution": [
+        "g5g7"
+      ],
+      "hint": "O seu rei em f6 protege a casa ao lado do rei preto.",
+      "success": "Mate! O rei protege a dama, e ela controla todas as fugas.",
+      "failure": "Procure um xeque em que a dama fique protegida pelo rei.",
+      "result": "checkmate"
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "k7/8/2K5/8/8/8/8/1Q6 w - - 0 1",
+      "prompt": "Rei preto no canto. Há um mate em 1 aqui: cuidado para não afogar.",
+      "solution": [
+        "b1b7"
+      ],
+      "hint": "O seu rei em c6 protege qual casa ao lado do rei preto?",
+      "success": "Mate! A dama protegida ao lado do rei decide.",
+      "failure": "Esse lance não dá mate.",
+      "result": "checkmate"
     }
   ],
-  "summary": "Afogamento é empate por falta de movimentos.",
+  "summary": "Sem xeque e sem lances legais = empate. Com muita vantagem, sempre deixe um lance ao adversário ou dê mate.",
   "source": {
     "type": "original"
   }

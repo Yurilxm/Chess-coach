@@ -13,7 +13,11 @@
       "e2e4",
       "e7e6",
       "d2d4",
-      "d7d5"
+      "d7d5",
+      "b1c3",
+      "g8f6",
+      "c1g5",
+      "f8e7"
     ],
     "description": "As pretas montam a muralha."
   },
@@ -22,13 +26,22 @@
       "id": "ex1",
       "type": "move",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-      "prompt": "Jogue 1.e4 e6.",
-      "expected": [
-        "e2e4"
+      "prompt": "Jogue a linha principal: Francesa (Clássica), de pretas. O adversário responde sozinho.",
+      "solution": [
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7"
       ],
-      "hint": "Abra com o peão do rei.",
-      "success": "Correto. Agora jogue e6.",
-      "failure": "Abra com e4."
+      "hint": "Reveja a demonstração acima se travar.",
+      "success": "Centro sólido e pressão sobre e4. O bispo de c8 será o seu problema.",
+      "failure": "Esse lance não faz parte da linha principal.",
+      "setup": [
+        "e2e4"
+      ]
     }
   ],
   "summary": "Francesa: 1.e4 e6. Sólida e desafiadora.",

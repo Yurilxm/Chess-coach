@@ -21,7 +21,7 @@
         "e2e6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h8h1",
         "f1e2",
         "h1a1"
@@ -51,7 +51,7 @@
         "g7f6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e7f7",
         "f6e5",
         "f7f4"
@@ -84,7 +84,7 @@
         "d4a4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b8b1",
         "e1f2",
         "b1h1",
@@ -118,7 +118,7 @@
         "h7g8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h1h8",
         "g8f7",
         "h8h7",
@@ -151,7 +151,7 @@
         "d6c6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f8a8",
         "c6d6",
         "a8f3"
@@ -181,7 +181,7 @@
         "g5g8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f1g1",
         "g4f4",
         "g1g8"
@@ -212,7 +212,7 @@
         "e3c3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g8c8",
         "c6d7",
         "c8c3"
@@ -244,7 +244,7 @@
         "g6g5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f3f7",
         "e8d8",
         "f7f8",
@@ -277,7 +277,7 @@
         "e1c3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h7h8",
         "f6e6",
         "h8c3"
@@ -307,7 +307,7 @@
         "e8f7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h1h7",
         "f7g6",
         "h7c7"
@@ -337,7 +337,7 @@
         "b4b3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a5a7",
         "c7b8",
         "a7e7"
@@ -368,7 +368,7 @@
         "f8f5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b5a7",
         "c8d8",
         "e5b8",
@@ -400,7 +400,7 @@
         "f6e4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c3h8",
         "f8e7",
         "h8b8"
@@ -430,7 +430,7 @@
         "b4d5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h6h7",
         "f7f8",
         "h7a7"
@@ -461,7 +461,7 @@
         "a8a6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h7h6",
         "e6d5",
         "h6a6"
@@ -491,7 +491,7 @@
         "h1e1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e7h4",
         "g3h2",
         "h4e1"
@@ -521,7 +521,7 @@
         "e5f3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a4a3",
         "c3c2",
         "a3f3"
@@ -551,7 +551,7 @@
         "e3g3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f8a3",
         "d3d2",
         "a3g3"
@@ -582,7 +582,7 @@
         "b5c4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b7b4",
         "c4d5",
         "b4h4"
@@ -612,7 +612,7 @@
         "g4g6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a5a6",
         "c6d7",
         "a6g6"
@@ -644,7 +644,7 @@
         "b7b5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g8c8",
         "c6b7",
         "c8c3"
@@ -675,7 +675,7 @@
         "c3b4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a7b7",
         "b4a4",
         "b7b1"
@@ -706,7 +706,7 @@
         "e4d5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h4h5",
         "d5d6",
         "h5a5"
@@ -737,7 +737,7 @@
         "a2a4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h8h4",
         "d4c3",
         "h4a4"
@@ -768,7 +768,7 @@
         "e5d3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c7h2",
         "g1f1",
         "h2h1",
@@ -801,7 +801,7 @@
         "e3d2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b3b2",
         "d2e1",
         "b2g2"
@@ -831,7 +831,7 @@
         "c8c2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h6h7",
         "g8f8",
         "h7h8",
@@ -866,7 +866,7 @@
         "d5a2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f3a8",
         "c8c7",
         "a8h8",
@@ -898,7 +898,7 @@
         "f6e6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e2e5",
         "e6e5",
         "f1e1",
@@ -933,7 +933,7 @@
         "d4g1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b7g7",
         "g4f5",
         "g7g1"
@@ -964,7 +964,7 @@
         "d3e4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e7e4",
         "b7b8q",
         "e4a4",
@@ -999,7 +999,7 @@
         "h2h4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e2d2",
         "d4c3",
         "d2d7"
@@ -1029,7 +1029,7 @@
         "f3e4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h7h4",
         "e4d5",
         "h4h5",
@@ -1062,7 +1062,7 @@
         "g5h6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d3h3",
         "h6g5",
         "h3g3",
@@ -1097,7 +1097,7 @@
         "f7e6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d1g4",
         "e6e5",
         "g4d7"
@@ -1128,7 +1128,7 @@
         "e5g4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e8d7",
         "e6e5",
         "d7g4"
@@ -1158,7 +1158,7 @@
         "b7h7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a5a6",
         "d6e7",
         "a6a7",
@@ -1192,7 +1192,7 @@
         "f6e5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a6b5",
         "e5d6",
         "b5h5"
@@ -1222,7 +1222,7 @@
         "d3c4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b8c8",
         "c4b5",
         "c8c1"
@@ -1252,7 +1252,7 @@
         "d8d7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d4h8",
         "f8e7",
         "h8a8"

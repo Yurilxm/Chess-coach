@@ -13,7 +13,13 @@
       "e2e4",
       "c7c6",
       "d2d4",
-      "d7d5"
+      "d7d5",
+      "b1c3",
+      "d5e4",
+      "c3e4",
+      "c8f5",
+      "e4g3",
+      "f5g6"
     ],
     "description": "As pretas desafiam o centro com c6 e d5."
   },
@@ -21,14 +27,25 @@
     {
       "id": "ex1",
       "type": "move",
-      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
-      "prompt": "Jogue a Caro-Kann: c7 para c6.",
-      "expected": [
-        "c7c6"
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "prompt": "Jogue a linha principal: Caro-Kann (Clássica), de pretas. O adversário responde sozinho.",
+      "solution": [
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3",
+        "f5g6"
       ],
-      "hint": "Mova o peão do bispo.",
-      "success": "Correto! Defesa sólida.",
-      "failure": "Mova o peão de c7 para c6."
+      "hint": "Reveja a demonstração acima se travar.",
+      "success": "O bispo de casas claras saiu antes de fechar a corrente de peões.",
+      "failure": "Esse lance não faz parte da linha principal.",
+      "setup": [
+        "e2e4"
+      ]
     }
   ],
   "summary": "Caro-Kann: 1.e4 c6. Sólida sem trancar o bispo.",

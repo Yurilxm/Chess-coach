@@ -21,7 +21,7 @@
         "b3b4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f8b8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -49,7 +49,7 @@
         "d4e6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d6h2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -78,7 +78,7 @@
         "h8g8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f1f8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -106,7 +106,7 @@
         "c7a8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a5c3"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -136,7 +136,7 @@
         "f1g1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h3f2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -165,7 +165,7 @@
         "h2g3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g6h5"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -193,7 +193,7 @@
         "f2e3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g6c2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -222,7 +222,7 @@
         "g1f2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b8g3"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -251,7 +251,7 @@
         "f4h6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f5g3"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -280,7 +280,7 @@
         "c6b6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a1h1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -310,7 +310,7 @@
         "c5d4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c2h7"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -339,7 +339,7 @@
         "c1f4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h4f2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -368,7 +368,7 @@
         "d8f8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f4f8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -398,7 +398,7 @@
         "f1g1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c6h1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -426,7 +426,7 @@
         "f6d5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g3g7"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -455,7 +455,7 @@
         "f3e5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c6g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -484,7 +484,7 @@
         "d4b5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d6d8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -512,7 +512,7 @@
         "d1c1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e2c2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -541,7 +541,7 @@
         "h3g4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h5h1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -569,7 +569,7 @@
         "d4f3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g5d8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -598,7 +598,7 @@
         "d1e2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c6g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -628,7 +628,7 @@
         "f3d4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e8e1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -656,7 +656,7 @@
         "f7f5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g4h6"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -684,7 +684,7 @@
         "f7f5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g4g7"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -713,7 +713,7 @@
         "b7c6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c4a6"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -742,7 +742,7 @@
         "b7b8q"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c3c2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -772,7 +772,7 @@
         "d2c3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d4g1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -801,7 +801,7 @@
         "a4b3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g3g7"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -830,7 +830,7 @@
         "e6g5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f3f1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -859,7 +859,7 @@
         "d3e2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d1d8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -888,7 +888,7 @@
         "f3g4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h5h2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -916,7 +916,7 @@
         "f6f8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a8f8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -944,7 +944,7 @@
         "g7g6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h3c8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -972,7 +972,7 @@
         "d2d1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c1d1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1002,7 +1002,7 @@
         "d6e5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d1d8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1032,7 +1032,7 @@
         "c5e6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d6h2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1060,7 +1060,7 @@
         "f1g1"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f4h4"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1088,7 +1088,7 @@
         "b3b7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d4d1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1116,7 +1116,7 @@
         "d3c5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e4f2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1147,7 +1147,7 @@
         "e8e7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h8d8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1175,7 +1175,7 @@
         "f6h8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "a7f7"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1204,7 +1204,7 @@
         "f1d3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "h4f2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1233,7 +1233,7 @@
         "d1d2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e8e1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1262,7 +1262,7 @@
         "d2e4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g6g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1291,7 +1291,7 @@
         "e6e5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b5d6"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1320,7 +1320,7 @@
         "h5h6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "b4h4"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1349,7 +1349,7 @@
         "g1f3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g5c1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1377,7 +1377,7 @@
         "e8f8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d5d8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1406,7 +1406,7 @@
         "g8e7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d2e4"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1434,7 +1434,7 @@
         "f2h2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g3h2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1463,7 +1463,7 @@
         "c8b7"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e4h7"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1492,7 +1492,7 @@
         "c3d4"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e4g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1521,7 +1521,7 @@
         "f3f5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d3f1"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1550,7 +1550,7 @@
         "e5d6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g5g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1579,7 +1579,7 @@
         "b8e8"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "e1e8"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1607,7 +1607,7 @@
         "d5c3"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d6d2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1635,7 +1635,7 @@
         "b6b5"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "f6f5"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1664,7 +1664,7 @@
         "d3c2"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "d5g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1693,7 +1693,7 @@
         "h7h6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "g5g6"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",
@@ -1721,7 +1721,7 @@
         "f6h6"
       ],
       "prompt": "Encontre a solução para este puzzle.",
-      "expected": [
+      "solution": [
         "c2g2"
       ],
       "hint": "Pense nas táticas vistas nas lições anteriores.",

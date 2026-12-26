@@ -7,27 +7,51 @@
   "estimatedMinutes": 8,
   "explanation": "A cravada acontece quando uma peça ataca uma peça adversária que, se se mover, exporá uma peça mais valiosa (como o Rei ou a Dama).\n\n**Cravada Absoluta:** A peça está cravada contra o Rei. Ela **não pode** se mover legalmente.\n**Cravada Relativa:** A peça está cravada contra a Dama ou Torre. Ela pode se mover, mas você perde material.",
   "demo": {
-    "fen": "rnb1kbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
+    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
     "moves": [
       "f1b5"
     ],
-    "description": "O bispo crava o cavalo contra o rei preto."
+    "description": "O bispo ataca o cavalo de c6, que não pode sair: atrás dele está o rei em e8."
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "rnb1kbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
-      "prompt": "Faça uma cravada movendo o bispo de f1 para b5.",
-      "expected": [
+      "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "prompt": "Crave o cavalo de c6 contra o rei preto.",
+      "solution": [
         "f1b5"
       ],
-      "hint": "O bispo ataca na diagonal.",
-      "success": "Correto! O cavalo está cravado.",
-      "failure": "Mova o bispo para b5."
+      "hint": "Qual diagonal passa por c6 e termina em e8?",
+      "success": "O cavalo está cravado: se ele sair, o rei fica em xeque, então o lance é ilegal.",
+      "failure": "O cavalo continua livre. Procure a diagonal que liga c6 a e8."
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "4k3/4q3/8/8/8/8/3R2PP/5K2 w - - 0 1",
+      "prompt": "Use a cravada para ganhar a dama.",
+      "solution": [
+        "d2e2"
+      ],
+      "hint": "Dama e rei pretos estão na mesma coluna.",
+      "success": "A dama está cravada e só pode capturar a torre, que o seu rei protege. Você troca torre por dama.",
+      "failure": "A dama ainda pode fugir."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "4k3/8/4n3/8/3P4/8/8/4R1K1 w - - 0 1",
+      "prompt": "O cavalo já está cravado. Aproveite: ataque a peça que não pode fugir.",
+      "solution": [
+        "d4d5"
+      ],
+      "hint": "Ataque a peça cravada com algo de valor menor.",
+      "success": "Essa é a regra: peça cravada deve ser atacada de novo, de preferência por um peão.",
+      "failure": "O cavalo não pode sair. Quem pode atacá-lo de novo?"
     }
   ],
-  "summary": "Na cravada, a peça não pode sair do lugar.",
+  "summary": "Crave a peça e depois ataque-a de novo: ela não pode fugir.",
   "source": {
     "type": "original"
   },

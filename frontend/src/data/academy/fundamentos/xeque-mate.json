@@ -5,27 +5,63 @@
   "title": "Xeque e Xeque-Mate",
   "objective": "Aprender a diferença entre Xeque (ameaça) e Mate (fim de jogo).",
   "estimatedMinutes": 7,
-  "explanation": "**Xeque:** O rei está sob ataque. Você precisa resolver isso imediatamente (movendo o rei, bloqueando ou capturando).\n\n**Xeque-Mate:** O rei está em xeque e não tem nenhuma saída. O jogo acaba na hora.",
+  "explanation": "Xeque-mate é o fim da partida: o rei está em xeque e **não há como escapar**. Para confirmar um mate, verifique as três defesas:\n\n**1. Fugir:** o rei tem alguma casa livre?\n**2. Capturar:** alguém pode capturar a peça que dá xeque?\n**3. Bloquear:** dá para colocar uma peça no caminho? (Contra cavalo nunca dá.)\n\nSe as três respostas forem \"não\", é mate.",
   "demo": {
-    "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
-    "moves": [],
-    "description": "O Mate do Pastor. As pretas não têm escapatória."
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "f1c4",
+      "b8c6",
+      "d1h5",
+      "g8f6",
+      "h5f7"
+    ],
+    "description": "A dama captura em f7 protegida pelo bispo: o rei não foge, não captura e não há como bloquear.",
+    "result": "checkmate"
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 1",
-      "prompt": "Dê o xeque-mate movendo a Dama de d1 para h5.",
-      "expected": [
-        "d1h5"
+      "fen": "7k/R7/8/8/8/8/1R6/4K3 w - - 0 1",
+      "prompt": "Mate da escada: uma torre já fecha a 7ª fileira. Dê mate em 1.",
+      "solution": [
+        "b2b8"
       ],
-      "hint": "A Dama ataca pela diagonal.",
-      "success": "Correto! Você deu um xeque perigoso (o Mate vem a seguir).",
-      "failure": "Mova a Dama para h5."
+      "hint": "Qual fileira ainda está livre para o rei preto?",
+      "success": "Mate! Uma torre corta a 7ª fileira e a outra dá xeque na 8ª.",
+      "failure": "O rei ainda escapa. Use a torre que não está cortando a 7ª fileira.",
+      "result": "checkmate"
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1",
+      "prompt": "O seu rei tira as casas f7, g7 e h7. Complete o mate.",
+      "solution": [
+        "d1d8"
+      ],
+      "hint": "Falta dar xeque na 8ª fileira.",
+      "success": "Mate! O rei branco impede a fuga e a dama dá o xeque.",
+      "failure": "Precisa ser xeque na fileira do rei preto.",
+      "result": "checkmate"
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "6rk/6pp/8/6N1/8/8/8/4K3 w - - 0 1",
+      "prompt": "As próprias peças pretas prendem o rei. Dê mate com o cavalo.",
+      "solution": [
+        "g5f7"
+      ],
+      "hint": "O rei em h8 não tem casas livres: basta um xeque que não possa ser capturado.",
+      "success": "Mate sufocado! Só o cavalo consegue isso, porque ele salta.",
+      "failure": "O cavalo precisa atacar h8.",
+      "result": "checkmate"
     }
   ],
-  "summary": "O objetivo do xadrez é dar Xeque-Mate no rei adversário.",
+  "summary": "Mate = xeque sem fuga, sem captura e sem bloqueio.",
   "source": {
     "type": "original"
   },

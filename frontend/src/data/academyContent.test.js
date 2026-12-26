@@ -1,85 +1,69 @@
 import { describe, it, expect } from 'vitest'
 import { Chess } from 'chess.js'
 
-// Carrega TODOS os JSONs da academia dinamicamente no momento do teste
 const modules = import.meta.glob('../data/academy/*/*.json', { eager: true })
+const lessons = Object.values(modules).map((m) => m.default || m).filter((l) => l?.id)
+
+// Lanca erro se algum lance for ilegal
+function play(chess, uci) {
+  return chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
+}
+
+const RESULTS = {
+  checkmate: (c) => c.isCheckmate(),
+  stalemate: (c) => c.isStalemate(),
+  check: (c) => c.isCheck(),
+}
 
 describe('Validacao Automatica de Conteudo da Academia', () => {
-  const lessons = Object.values(modules).map(m => m.default || m)
-
-  it('deve ter carregado licoes', () => {
+  it('carrega licoes com ids unicos', () => {
     expect(lessons.length).toBeGreaterThan(0)
+    expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
   })
 
-  for (const lesson of lessons) {
-    if (!lesson || !lesson.id) continue
+  describe.each(lessons.map((l) => [l.id, l]))('%s', (_, lesson) => {
+    it('tem metadados basicos', () => {
+      expect(lesson.title).toBeTruthy()
+      expect(lesson.explanation).toBeTruthy()
+      expect(['beginner', 'intermediate', 'advanced']).toContain(lesson.level)
+    })
 
-    describe(`Licao: ${lesson.title || lesson.id}`, () => {
-      it('deve ter metadados basicos', () => {
-        expect(lesson.id).toBeTruthy()
-        expect(lesson.title).toBeTruthy()
-        expect(lesson.explanation).toBeTruthy()
+    if (lesson.demo) {
+      it('demonstracao so tem lances legais e termina como diz', () => {
+        const chess = new Chess(lesson.demo.fen)
+        for (const uci of lesson.demo.moves || []) play(chess, uci)
+        if (lesson.demo.result) expect(RESULTS[lesson.demo.result](chess)).toBe(true)
       })
+    }
 
-      if (lesson.demo && lesson.demo.fen) {
-        it('FEN da demonstracao e valido e tem reis', () => {
-          // O construtor do chess.js lança erro se o FEN for invalido (ex: faltando reis)
-          expect(() => new Chess(lesson.demo.fen)).not.toThrow()
-        })
+    const exercises = lesson.exercises || []
+    it('exercicios tem ids e posicoes unicos', () => {
+      expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length)
+      expect(new Set(exercises.map((e) => e.fen + e.setup + (e.solution || e.expected))).size).toBe(exercises.length)
+    })
+
+    it.each(exercises.map((e) => [e.id, e]))('exercicio %s tem solucao valida', (__, ex) => {
+      const start = new Chess(ex.fen)
+      for (const uci of ex.setup || []) play(start, uci)
+
+      // Exatamente um formato: linha completa OU alternativas de um lance
+      expect(Boolean(ex.solution) !== Boolean(ex.expected)).toBe(true)
+
+      if (ex.expected) {
+        expect(ex.expected.length).toBeGreaterThan(0)
+        for (const uci of ex.expected) play(new Chess(start.fen()), uci)
+      } else {
+        expect(ex.solution.length % 2).toBe(1) // termina com lance do jogador
+        for (const uci of ex.solution) play(start, uci)
+        const isMateTheme = (ex.themes || []).some((t) => /^mate/.test(t))
+        if (isMateTheme) expect(start.isCheckmate()).toBe(true)
       }
 
-      if (lesson.exercises && lesson.exercises.length > 0) {
-        for (const ex of lesson.exercises) {
-          it(`Exercicio ${ex.id} tem FEN valido`, () => {
-            // O construtor do chess.js lança erro se o FEN for invalido (evita tela branca)
-            expect(() => new Chess(ex.fen)).not.toThrow()
-          })
-
-          it(`Exercicio ${ex.id} tem lances esperados e nao esta finalizado`, () => {
-            expect(Array.isArray(ex.expected)).toBe(true)
-            expect(ex.expected.length).toBeGreaterThan(0)
-
-            // Aplica o setup, se existir
-            const chess = new Chess(ex.fen)
-            if (ex.setup) {
-              for (const uci of ex.setup) {
-                const from = uci.slice(0, 2)
-                const to = uci.slice(2, 4)
-                try {
-                  chess.move({ from, to, promotion: uci.length > 4 ? uci[4] : 'q' })
-                } catch (e) {
-                  throw new Error(`Setup falhou no lance ${uci}: ${e.message}`, { cause: e })
-                }
-              }
-            }
-
-            const expectedUci = ex.expected[0]
-            const from = expectedUci.slice(0, 2)
-            const to = expectedUci.slice(2, 4)
-            const promotion = expectedUci.length > 4 ? expectedUci[4] : undefined
-
-            // Verifica se a peca ja nao esta na casa de destino
-            const pieceAtDest = chess.get(to)
-            const pieceAtFrom = chess.get(from)
-            
-            expect(pieceAtFrom).not.toBeNull()
-            
-            if (pieceAtDest) {
-              // Se for uma captura, ok. Mas se for a mesma peca ja estando la, eh bug.
-              if (pieceAtFrom.color === pieceAtDest.color && pieceAtFrom.type === pieceAtDest.type) {
-                throw new Error(`A peca ja esta em ${to}. FEN errado para o exercicio.`)
-              }
-            }
-
-            // Verifica se o lance e legal
-            const moveObj = { from, to }
-            if (promotion) moveObj.promotion = promotion
-            
-            // Se falhar aqui, o lance nao e possivel (exercicio impossivel)
-            expect(() => chess.move(moveObj)).not.toThrow()
-          })
-        }
+      // "result" declara o que o texto promete (mate, afogamento, xeque)
+      if (ex.result) {
+        if (ex.expected) play(start, ex.expected[0])
+        expect(RESULTS[ex.result](start)).toBe(true)
       }
     })
-  }
+  })
 })

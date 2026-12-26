@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import { useAcademyProgress } from './useAcademyProgress'
-import {
-  applySetup,
-  buildDests,
-  turnFromFen,
-  validateMove,
-} from '../utils/lessonValidator'
+import { usePuzzleSolver } from './usePuzzleSolver'
 
 
 /**
@@ -18,91 +13,32 @@ export function useLesson(lesson, onBack) {
   const progress = useAcademyProgress()
 
   const [exerciseIndex, setExerciseIndex] = useState(0)
-  const [feedback, setFeedback] = useState(null)   // { status, message, expected }
   const [hintVisible, setHintVisible] = useState(false)
   const [demoStep, setDemoStep] = useState(0)
-  const [boardKey, setBoardKey] = useState(0)
 
   const exercises = useMemo(() => lesson?.exercises || [], [lesson])
   const currentExercise = exercises[exerciseIndex] || null
 
-  // FEN exibido: se o exercicio tem setup, aplica antes. Senao, usa o FEN puro.
-  const displayFen = useMemo(() => {
-    if (!currentExercise) return lesson?.demo?.fen || ''
-    if (currentExercise.setup && currentExercise.setup.length > 0) {
-      return applySetup(currentExercise.fen, currentExercise.setup)
-    }
-    return currentExercise.fen
-  }, [currentExercise, lesson])
-
-  // Destinos para o Chessground (dests do chess.js).
-  const dests = useMemo(() => {
-    if (!displayFen) return new Map()
-    try {
-      return buildDests(displayFen)
-    } catch {
-      return new Map()
-    }
-  }, [displayFen])
-
-  // Cor da vez no tabuleiro.
-  const turnColor = useMemo(() => {
-    const t = turnFromFen(displayFen)
-    return t === 'w' ? 'white' : 'black'
-  }, [displayFen])
+  const solver = usePuzzleSolver(currentExercise, {
+    onSolved: () => progress.markExerciseAttempt(lesson.id, currentExercise.id, true),
+    onMistake: () => progress.markExerciseAttempt(lesson.id, currentExercise.id, false),
+  })
 
   // Reset quando troca de licao
   useEffect(() => {
     setExerciseIndex(0)
-    setFeedback(null)
     setHintVisible(false)
     setDemoStep(0)
   }, [lesson?.id])
 
   // Reset quando troca de exercicio
   useEffect(() => {
-    setFeedback(null)
     setHintVisible(false)
   }, [exerciseIndex])
 
   /**
-   * Chamado pelo ChessBoard quando o usuario arrasta uma peca.
-   */
-  const tryMove = useCallback((from, to, promotion) => {
-    if (!currentExercise) return
-
-    const chess = new Chess(displayFen)
-    const result = validateMove(chess, from, to, promotion, currentExercise.expected)
-
-    // Registra a tentativa no progresso local (so se foi correct ou wrong;
-    // illegal nao conta como tentativa real).
-    if (result.status === 'correct') {
-      progress.markExerciseAttempt(lesson.id, currentExercise.id, true)
-      setFeedback({
-        status: 'correct',
-        message: currentExercise.success || 'Correto!',
-        expected: result.expected,
-      })
-    } else if (result.status === 'wrong') {
-      progress.markExerciseAttempt(lesson.id, currentExercise.id, false)
-      setFeedback({
-        status: 'wrong',
-        message: currentExercise.failure || 'Nao e a solucao.',
-        expected: result.expected,
-      })
-    } else {
-      setFeedback({
-        status: 'illegal',
-        message: 'Lance ilegal.',
-        expected: currentExercise.expected[0],
-      })
-    }
-  }, [currentExercise, displayFen, lesson, progress])
-
-  /**
    * Avanca para o proximo exercicio. Se for o ultimo, marca a licao
-   * como concluida (mas so se todos os exercicios tiverem pelo menos
-   * um acerto).
+   * como concluida.
    */
   const nextExercise = useCallback(() => {
     if (exerciseIndex < exercises.length - 1) {
@@ -116,14 +52,6 @@ export function useLesson(lesson, onBack) {
   const prevExercise = useCallback(() => {
     if (exerciseIndex > 0) setExerciseIndex((i) => i - 1)
   }, [exerciseIndex])
-
-  /**
-   * Tentar de novo o mesmo exercicio (limpa feedback, mantem mesma posicao).
-   */
-  const retryExercise = useCallback(() => {
-    setFeedback(null)
-    setBoardKey((k) => k + 1)
-  }, [])
 
   /**
    * Revela a dica do exercicio atual.
@@ -184,14 +112,9 @@ export function useLesson(lesson, onBack) {
     isLastExercise,
     totalExercises: exercises.length,
 
-    // Tabuleiro
-    displayFen,
-    dests,
-    turnColor,
-    boardKey,
-
-    // Feedback
-    feedback,
+    // Tabuleiro e feedback
+    solver,
+    feedback: solver.feedback,
     hintVisible,
 
     // Demo
@@ -203,10 +126,10 @@ export function useLesson(lesson, onBack) {
     lessonProgress,
 
     // Acoes
-    tryMove,
+    tryMove: solver.tryMove,
     nextExercise,
     prevExercise,
-    retryExercise,
+    retryExercise: solver.reset,
     showHint,
     demoNext,
     demoPrev,

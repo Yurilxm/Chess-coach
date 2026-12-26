@@ -5,29 +5,61 @@
   "title": "Espeto (Skewer)",
   "objective": "O oposto da cravada: atacar uma peça valiosa para capturar a de trás.",
   "estimatedMinutes": 8,
-  "explanation": "No espeto, você ataca uma peça **valiosa** (como o Rei). Ela é forçada a se mover, e você captura uma peça **menos valiosa** que estava atrás dela na mesma linha.",
+  "explanation": "O espeto é a cravada ao contrário: a peça **mais valiosa está na frente**. Ela é atacada, precisa sair, e a peça de trás é capturada.\n\n**Quem faz:** só peças de linha (torre, bispo e dama).\n\n**Como encontrar:** procure rei e outra peça na mesma fileira, coluna ou diagonal, com espaço para um xeque.",
   "demo": {
-    "fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+    "fen": "3k3r/8/8/8/8/8/8/R5K1 w - - 0 1",
     "moves": [
-      "h1h8"
+      "a1a8",
+      "d8d7",
+      "a8h8"
     ],
-    "description": "A torre ataca o rei, que se move, e a torre captura a peça de trás."
+    "description": "Xeque: o rei precisa sair da 8ª fileira, e a torre captura a peça que estava atrás dele."
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
-      "prompt": "Faça um espeto movendo a torre para h8.",
-      "expected": [
-        "h1h8"
+      "fen": "3k3r/8/8/8/8/8/8/R5K1 w - - 0 1",
+      "prompt": "Rei e torre pretos estão na mesma fileira. Faça o espeto e ganhe a torre.",
+      "solution": [
+        "a1a8",
+        "d8d7",
+        "a8h8"
       ],
-      "hint": "Atire a torre até o final do tabuleiro.",
-      "success": "Correto! O rei precisa sair e você ataca o que ficou.",
-      "failure": "Mova a torre para h8."
+      "hint": "Dê xeque pela 8ª fileira.",
+      "success": "O rei saiu e a torre de trás ficou sem defesa.",
+      "failure": "Precisa ser um xeque que atravesse o rei até a torre."
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "4q3/8/8/8/4k3/8/6K1/R7 w - - 0 1",
+      "prompt": "Agora a peça de trás é a dama.",
+      "solution": [
+        "a1e1",
+        "e4d3",
+        "e1e8"
+      ],
+      "hint": "Rei e dama pretos estão na coluna e.",
+      "success": "O rei saiu da coluna e a dama caiu.",
+      "failure": "Use a coluna e."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "6r1/8/4k3/8/8/8/2B2KPP/8 w - - 0 1",
+      "prompt": "O bispo também faz espeto. Ganhe a torre.",
+      "solution": [
+        "c2b3",
+        "e6e5",
+        "b3g8"
+      ],
+      "hint": "Qual diagonal passa pelo rei em e6 e chega a g8?",
+      "success": "A diagonal b3-g8 atravessou o rei e chegou à torre.",
+      "failure": "Procure a diagonal que liga e6 a g8."
     }
   ],
-  "summary": "Espeto atinge a peça grande primeiro e a pequena atrás.",
+  "summary": "No espeto, a peça valiosa sai da frente e você captura a que estava atrás.",
   "source": {
     "type": "original"
   },

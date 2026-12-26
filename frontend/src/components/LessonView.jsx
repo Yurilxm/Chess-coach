@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import {
   ArrowLeft, ArrowRight, RotateCcw, Lightbulb, ChevronLeft, ChevronRight,
-  Play, SkipBack, CheckCircle2, XCircle, GraduationCap,
+  Play, SkipBack, GraduationCap, Eye,
 } from 'lucide-react'
 import ChessBoard from './ChessBoard'
+import ExerciseBoard from './ExerciseBoard'
+import ExerciseFeedback from './ExerciseFeedback'
 import { useLesson } from '../hooks/useLesson'
 
 
@@ -33,17 +35,12 @@ function LessonView({ lesson, onBack }) {
     currentExercise,
     isLastExercise,
     totalExercises,
-    displayFen,
-    dests,
-    turnColor,
-    boardKey,
-    feedback,
+    solver,
     hintVisible,
     demoFen,
     demoStep,
     totalDemoSteps,
     lessonProgress,
-    tryMove,
     nextExercise,
     prevExercise,
     retryExercise,
@@ -52,14 +49,6 @@ function LessonView({ lesson, onBack }) {
     demoPrev,
     demoReset,
   } = useLesson(lesson, onBack)
-
-  // Seta verde do exercicio: quando erra, mostra a solucao esperada.
-  const exerciseShapes = useMemo(() => {
-    if (!feedback || !feedback.expected) return []
-    const uci = feedback.expected
-    if (uci.length < 4) return []
-    return [{ orig: uci.slice(0, 2), dest: uci.slice(2, 4), brush: 'green' }]
-  }, [feedback])
 
   // Seta azul da demo: mostra o ultimo lance da sequencia.
   const demoShapes = useMemo(() => {
@@ -193,41 +182,13 @@ function LessonView({ lesson, onBack }) {
           <p className="text-sm text-slate-300 mb-4">{currentExercise.prompt}</p>
 
           <div className="flex flex-col md:flex-row gap-4 items-start">
-            <ChessBoard
-              key={`${exerciseIndex}-${boardKey}`}
-              fen={displayFen}
-              boardWidth={440}
-              turnColor={turnColor}
-              movableColor={turnColor}
-              dests={dests}
-              showDests={true}
-              freeMove={false}
-              onAfterMove={(from, to) => tryMove(from, to)}
-              autoShapes={exerciseShapes}
-            />
+            <ExerciseBoard solver={solver} />
 
             <div className="flex-1 flex flex-col gap-3 w-full">
-              {/* Feedback */}
-              {feedback && (
-                <div className={`rounded-xl p-3 border flex items-start gap-2 ${
-                  feedback.status === 'correct'
-                    ? 'bg-emerald-500/10 border-emerald-500/20'
-                    : feedback.status === 'wrong'
-                      ? 'bg-rose-500/10 border-rose-500/20'
-                      : 'bg-amber-500/10 border-amber-500/20'
-                }`}>
-                  {feedback.status === 'correct' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  ) : (
-                    <XCircle className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
-                  )}
-                  <p className={`text-xs leading-relaxed ${
-                    feedback.status === 'correct' ? 'text-emerald-200' : 'text-rose-200'
-                  }`}>
-                    {feedback.message}
-                  </p>
-                </div>
-              )}
+              <p className="text-xs text-slate-400">
+                Você joga de {solver.playerColor === 'white' ? 'brancas' : 'pretas'}.
+              </p>
+              <ExerciseFeedback feedback={solver.feedback} />
 
               {/* Dica */}
               {hintVisible && currentExercise.hint && (
@@ -248,13 +209,22 @@ function LessonView({ lesson, onBack }) {
                     Dica
                   </button>
                 )}
-                {feedback && feedback.status !== 'correct' && (
+                {solver.mistakes > 0 && solver.status === 'solving' && (
+                  <button
+                    onClick={solver.reveal}
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-500/10 hover:bg-violet-500/20 text-violet-200 border border-violet-500/20 transition-all flex items-center gap-1.5"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    Ver solução
+                  </button>
+                )}
+                {(solver.ply > 0 || solver.status !== 'solving') && (
                   <button
                     onClick={retryExercise}
                     className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-all flex items-center gap-1.5"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    Tentar de novo
+                    Recomeçar
                   </button>
                 )}
               </div>
@@ -271,7 +241,7 @@ function LessonView({ lesson, onBack }) {
                 </button>
                 <button
                   onClick={nextExercise}
-                  disabled={feedback?.status !== 'correct'}
+                  disabled={!solver.isFinished}
                   className="px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-500/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1.5"
                 >
                   {isLastExercise ? 'Concluir lição' : 'Próximo'}

@@ -6,29 +6,51 @@
   "title": "Atração (Decoy)",
   "objective": "Aprender a forçar o adversário a ir para uma casa ruim.",
   "estimatedMinutes": 8,
-  "explanation": "Na atração, você força (geralmente com sacrifício) uma peça adversária a se mover para uma casa específica onde ela sofrerá um garfo, cravada ou mate.",
+  "explanation": "Na atração, você **sacrifica** uma peça para obrigar uma peça adversária (quase sempre o rei) a ir para uma casa ruim. Depois vem o golpe: mate, garfo ou cravada.\n\n**Como encontrar:** imagine \"se aquela peça estivesse naquela casa, eu ganharia\". Então procure um lance forçado, de preferência xeque, que a leve até lá.",
   "demo": {
-    "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
+    "fen": "r6k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1",
     "moves": [
-      "h1h8"
+      "b3g8",
+      "a8g8",
+      "h6f7"
     ],
-    "description": "A torre atrai o rei."
+    "description": "A dama se sacrifica em g8 para atrair a torre, que tira a última casa do próprio rei.",
+    "result": "checkmate"
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
-      "prompt": "Mova a torre para h8.",
-      "expected": [
-        "h1h8"
+      "fen": "r6k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1",
+      "prompt": "Atraia a torre preta para g8 e dê mate em 2.",
+      "solution": [
+        "b3g8",
+        "a8g8",
+        "h6f7"
       ],
-      "hint": "Até o fim do tabuleiro.",
-      "success": "Correto!",
-      "failure": "Mova para h8."
+      "hint": "Se a torre estivesse em g8, o rei não teria casas livres.",
+      "success": "Mate sufocado: a torre atraída bloqueou o próprio rei.",
+      "failure": "Comece por um sacrifício que as pretas são obrigadas a aceitar.",
+      "result": "checkmate"
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "3q2k1/6p1/8/6N1/8/8/PP6/6KR w - - 0 1",
+      "prompt": "Atraia o rei para h8 e ganhe a dama com um garfo.",
+      "solution": [
+        "h1h8",
+        "g8h8",
+        "g5f7",
+        "h8g8",
+        "f7d8"
+      ],
+      "hint": "De f7, o cavalo ataca d8 e h8.",
+      "success": "O rei foi atraído para a casa do garfo e a dama caiu.",
+      "failure": "Se o rei estivesse em h8, qual garfo existiria?"
     }
   ],
-  "summary": "Force o inimigo para a casa perigosa.",
+  "summary": "Sacrifique para levar a peça adversária à casa em que o golpe funciona.",
   "source": {
     "type": "original"
   }

@@ -6,31 +6,55 @@
   "title": "A Regra do Quadrado",
   "objective": "Saber se o Rei alcança o peão a tempo, visualizando um quadrado imaginário.",
   "estimatedMinutes": 6,
-  "explanation": "Desenhe um quadrado imaginário do peão até a casa de promoção. Se o Rei adversário estiver dentro desse quadrado (ou puder entrar nele na sua vez), ele captura o peão.\n\nEsta regra evita cálculos desnecessários e é essencial para decidir se vale a pena correr com o peão.",
+  "explanation": "Peão passado contra rei sozinho: dá para alcançar? Em vez de contar lances, use o **quadrado**.\n\nTrace um quadrado do peão até a última fileira. Um peão em a4 tem o quadrado a4-a8-e8-e4.\n\n**Regra:** se o rei defensor está dentro do quadrado, ou entra nele na sua vez, ele alcança o peão. Se não, o peão promove.\n\n**Atenção:** o quadrado encolhe a cada avanço, e o peão na casa inicial conta como se já tivesse avançado uma.",
   "demo": {
-    "fen": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
+    "fen": "8/8/8/5k2/P7/8/8/7K w - - 0 1",
     "moves": [
-      "e4e5",
-      "e8e7",
-      "e5e6"
+      "a4a5",
+      "f5e6",
+      "a5a6",
+      "e6d7",
+      "a6a7",
+      "d7c7",
+      "a7a8q"
     ],
-    "description": "O Rei preto está dentro do quadrado e alcança o peão."
+    "description": "O rei em f5 está fora do quadrado a4-e8. Com as brancas jogando, ele chega um lance atrasado."
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
-      "prompt": "O Rei preto está fora do quadrado. Avance o peão para e5.",
-      "expected": [
-        "e4e5"
+      "fen": "8/8/8/5k2/P7/8/8/7K w - - 0 1",
+      "prompt": "O rei preto está fora do quadrado. Corra com o peão até promover.",
+      "solution": [
+        "a4a5",
+        "f5e6",
+        "a5a6",
+        "e6d7",
+        "a6a7",
+        "d7c7",
+        "a7a8q"
       ],
-      "hint": "Empurre o peão.",
-      "success": "Correto! O peão está mais rápido que o Rei.",
-      "failure": "Mova o peão para e5."
+      "hint": "Não perca tempo com o rei: cada lance conta.",
+      "success": "O peão chegou: o rei nunca entrou no quadrado.",
+      "failure": "Qualquer demora deixa o rei entrar no quadrado."
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+      "prompt": "Mesma posição, mas agora é a vez das pretas. Entre no quadrado e segure o peão.",
+      "expected": [
+        "f5e5",
+        "f5e6",
+        "f5e4"
+      ],
+      "hint": "O quadrado vai de a4 até a coluna e.",
+      "success": "Dentro do quadrado! O rei alcança o peão e a partida empata.",
+      "failure": "O rei continua fora do quadrado (colunas a até e)."
     }
   ],
-  "summary": "O quadrado mostra quem é mais rápido. Peão na 2ª fileira = quadrado de 5 casas. Peão na 4ª = 4 casas.",
+  "summary": "Rei dentro do quadrado alcança; rei fora, o peão promove.",
   "source": {
     "type": "original",
     "inspiration": "Capablanca - Chess Fundamentals"

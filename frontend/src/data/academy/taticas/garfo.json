@@ -6,13 +6,13 @@
   "objective": "Reconhecer e executar garfos, uma das táticas mais comuns no xadrez.",
   "explanation": "O garfo é uma tática em que uma única peça ataca duas ou mais peças adversárias ao mesmo tempo. O adversário só pode salvar uma delas, então você captura a outra no lance seguinte.\n\n**Peças mais eficazes:** o cavalo é o mestre do garfo, porque o padrão de movimento em L o torna difícil de prever. Damas e peões também fazem garfos poderosos.\n\n**Garfo de cavalo:** o cavalo ataca duas peças em casas diferentes e, como o adversário não pode defender as duas com um só lance, ele perde uma.\n\n**Como encontrar:** procure sempre por peças adversárias desprotegidas ou mal posicionadas. Antes de cada lance, verifique se há uma casa de onde sua peça pode ameaçar dois alvos ao mesmo tempo.",
   "demo": {
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "fen": "q3k3/8/8/1N6/8/8/8/4K3 w - - 0 1",
     "moves": [
-      "f3g5",
-      "d7d5",
-      "g5f7"
+      "b5c7",
+      "e8d7",
+      "c7a8"
     ],
-    "description": "O cavalo branco faz um garfo: ataca o peão em f7 e a dama em d8."
+    "description": "De c7, o cavalo dá xeque ao rei em e8 e ataca a dama em a8 ao mesmo tempo."
   },
   "exercises": [
     {
@@ -23,7 +23,7 @@
         "f3e4"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "a2c3",
         "e4d4",
         "c3b5"
@@ -54,7 +54,7 @@
         "e2e7"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "d8d1",
         "e7e1",
         "d1e1"
@@ -86,7 +86,7 @@
         "f6g5"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "c6e7",
         "g8f7",
         "e7f5"
@@ -116,7 +116,7 @@
         "f1c1"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "c3e2",
         "g1f1",
         "e2c1"
@@ -146,7 +146,7 @@
         "e4e5"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "f6d7",
         "b8c7",
         "d7e5"
@@ -176,7 +176,7 @@
         "d1d4"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "f4e2",
         "g1f1",
         "e2d4"
@@ -206,7 +206,7 @@
         "e3d2"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "d4b3",
         "d2c3",
         "b3a1"
@@ -236,7 +236,7 @@
         "e6d5"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "c6e7",
         "g8h7",
         "e7d5"
@@ -267,7 +267,7 @@
         "d1e2"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "d3f4",
         "d5c6",
         "f4e2"
@@ -298,7 +298,7 @@
         "a7a6"
       ],
       "prompt": "Encontre o garfo: qual lance ataca duas peças ao mesmo tempo?",
-      "expected": [
+      "solution": [
         "c3d5",
         "c7b8",
         "d5f6"

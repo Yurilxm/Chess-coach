@@ -14,7 +14,13 @@
       "e7e5",
       "g1f3",
       "b8c6",
-      "f1b5"
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6",
+      "e1g1",
+      "f8e7",
+      "f1e1"
     ],
     "description": "O bispo pressiona o cavalo."
   },
@@ -22,14 +28,24 @@
     {
       "id": "ex1",
       "type": "move",
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
-      "prompt": "Jogue o bispo para b5 (Ruy López).",
-      "expected": [
-        "f1b5"
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "prompt": "Jogue a linha principal: Ruy López (Defesa Morphy). O adversário responde sozinho.",
+      "solution": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1"
       ],
-      "hint": "A casa é b5.",
-      "success": "Correto! Abertura clássica.",
-      "failure": "Mova para b5."
+      "hint": "Reveja a demonstração acima se travar.",
+      "success": "O bispo pressiona o cavalo que defende e5, e a torre apoia e4.",
+      "failure": "Esse lance não faz parte da linha principal."
     }
   ],
   "summary": "Ruy López: 3.Bb5, pressão no centro.",

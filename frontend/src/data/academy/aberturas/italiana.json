@@ -13,7 +13,13 @@
       "e7e5",
       "g1f3",
       "b8c6",
-      "f1c4"
+      "f1c4",
+      "f8c5",
+      "c2c3",
+      "g8f6",
+      "d2d3",
+      "d7d6",
+      "e1g1"
     ],
     "description": "O bispo italiano mira o ponto fraco em f7."
   },
@@ -21,14 +27,24 @@
     {
       "id": "ex1",
       "type": "move",
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
-      "prompt": "Desenvolva o bispo para c4.",
-      "expected": [
-        "f1c4"
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "prompt": "Jogue a linha principal: Italiana (Giuoco Piano). O adversário responde sozinho.",
+      "solution": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "e1g1"
       ],
-      "hint": "A casa é c4.",
-      "success": "Correto! Bem-vindo à Italiana.",
-      "failure": "Mova o bispo para c4."
+      "hint": "Reveja a demonstração acima se travar.",
+      "success": "Centro apoiado por c3 e d3, bispo mirando f7 e rei protegido.",
+      "failure": "Esse lance não faz parte da linha principal."
     }
   ],
   "summary": "1.e4 e5 2.Cf3 Cc6 3.Bc4. Domine o centro.",

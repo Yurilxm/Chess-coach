@@ -6,29 +6,60 @@
   "title": "Ataque Descoberto",
   "objective": "Aprender a usar uma peça para revelar o ataque de outra.",
   "estimatedMinutes": 6,
-  "explanation": "No ataque descoberto, você move uma peça que estava **bloqueando** o ataque de outra peça sua (como a Dama ou o Bispo) contra o adversário.\n\nA peça que se move pode ir para qualquer lugar (de preferência dando xeque ou ameaçando outra peça), e o ataque da peça de trás é descoberto.",
+  "explanation": "No ataque descoberto, uma peça sai da frente e **abre a linha** de outra que estava atrás. São duas ameaças em um só lance.\n\n**Xeque descoberto:** quando a linha aberta chega ao rei. É muito forte, porque o adversário tem que responder ao xeque e a peça que se moveu ataca o que quiser.\n\n**Como encontrar:** procure uma peça sua entre a sua torre, bispo ou dama e um alvo.",
   "demo": {
-    "fen": "4k3/8/8/8/8/8/8/4K1BR w - - 0 1",
+    "fen": "3qk3/pp3ppp/8/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
     "moves": [
-      "g1g7"
+      "e5c6",
+      "d8e7",
+      "e1e7"
     ],
-    "description": "O bispo se move e a torre ataca o rei."
+    "description": "O cavalo sai da coluna e: a torre dá xeque e o cavalo ataca a dama. Ela só pode bloquear, e se perde."
   },
   "exercises": [
     {
       "id": "ex1",
       "type": "move",
-      "fen": "4k3/8/8/8/8/8/8/4K1BR w - - 0 1",
-      "prompt": "Mova o bispo (g1) para h2. Isso descobre o ataque da torre na coluna h.",
-      "expected": [
-        "g1h2"
+      "fen": "3qk3/pp3ppp/8/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
+      "prompt": "A torre está atrás do cavalo, apontando para o rei. Mova o cavalo e ganhe a dama.",
+      "solution": [
+        "e5c6"
       ],
-      "hint": "O bispo anda em diagonal para h2.",
-      "success": "Correto! O bispo saiu da frente.",
-      "failure": "Mova o bispo para h2."
+      "hint": "O xeque já virá da torre. Para onde o cavalo vai atacar a dama?",
+      "success": "Xeque da torre e ataque do cavalo à dama: as pretas não salvam as duas coisas.",
+      "failure": "O cavalo precisa sair com ataque à dama, sem poder ser capturado.",
+      "result": "check"
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "6k1/5pb1/p2rp2p/1p4p1/2p5/P1PB4/1P3P2/3RK3 w - - 0 32",
+      "prompt": "As torres se encaram na coluna d, com o seu bispo no meio. Ganhe a torre.",
+      "solution": [
+        "d3h7",
+        "g8h7",
+        "d1d6"
+      ],
+      "hint": "Tire o bispo da frente com xeque.",
+      "success": "As pretas tiveram de responder ao xeque, e a torre de d6 caiu.",
+      "failure": "Sem xeque, as pretas têm tempo de salvar a torre."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "6k1/pp1q1p2/2p4p/3p1rp1/6Q1/1PP5/1P1B2PP/R5K1 b - - 1 28",
+      "prompt": "Pretas jogam. A sua dama e a dama branca estão na mesma diagonal. Aproveite.",
+      "solution": [
+        "f5f1",
+        "a1f1",
+        "d7g4"
+      ],
+      "hint": "A torre de f5 está no meio do caminho. Mova-a com xeque.",
+      "success": "O xeque obrigou a captura, e a dama branca ficou indefesa.",
+      "failure": "A torre precisa sair da diagonal com xeque."
     }
   ],
-  "summary": "Tire a peça do caminho para atacar com a de trás.",
+  "summary": "Tire a peça da frente com uma ameaça: a peça de trás faz a outra.",
   "source": {
     "type": "original"
   }
