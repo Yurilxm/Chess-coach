@@ -1,0 +1,63 @@
+{
+  "id": "peca-pendurada",
+  "level": "beginner",
+  "category": "taticas",
+  "order": 0,
+  "title": "Peça pendurada e defesa",
+  "objective": "Não perder peças de graça e punir quem deixa.",
+  "estimatedMinutes": 8,
+  "explanation": "A maioria das partidas entre iniciantes é decidida por **peças deixadas sem defesa**.\n\n**Antes de cada lance, verifique:**\n**1. Xeques:** algum rei pode levar xeque?\n**2. Capturas:** alguma peça está atacada e sem defesa? Minha ou dele?\n**3. Ameaças:** o que o último lance do adversário quer fazer?\n\n**Se uma peça sua está atacada, você pode:** fugir, defender, bloquear, capturar o atacante ou criar uma ameaça maior.",
+  "demo": {
+    "fen": "4k3/pp3ppp/8/3n4/8/8/PP3PBP/4K3 w - - 0 1",
+    "moves": [
+      "g2d5"
+    ],
+    "description": "O cavalo de d5 está atacado pelo bispo e ninguém o defende: é uma peça de graça."
+  },
+  "exercises": [
+    {
+      "id": "ex1",
+      "type": "move",
+      "fen": "4k3/pp3ppp/8/3n4/8/8/PP3PBP/4K3 w - - 0 1",
+      "prompt": "Uma peça preta está sem defesa. Capture-a.",
+      "solution": [
+        "g2d5"
+      ],
+      "hint": "Siga a diagonal do bispo.",
+      "success": "Peça de graça! Procure isso em toda posição.",
+      "failure": "Há uma peça que você pode capturar sem perder nada."
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "2R5/p4p2/3p3k/3P2r1/8/4P2Q/Pq3PP1/6K1 b - - 4 35",
+      "prompt": "Pretas em xeque: defenda-se do melhor jeito.",
+      "solution": [
+        "g5h5",
+        "h3h5",
+        "h6h5"
+      ],
+      "hint": "Além de fugir com o rei, dá para bloquear.",
+      "success": "O bloqueio trocou a torre pela dama branca e resolveu o ataque.",
+      "failure": "Olhe as três defesas: fugir, capturar e bloquear."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "5k2/4qpp1/p6p/2KQ4/1P6/5P2/6PP/8 w - - 7 45",
+      "prompt": "O seu rei está em xeque. Defenda-se sem perder o final.",
+      "solution": [
+        "d5d6",
+        "e7d6",
+        "c5d6"
+      ],
+      "hint": "Oferecer a troca de damas pode ser a melhor defesa.",
+      "success": "Damas trocadas, e o seu rei ficou ativo.",
+      "failure": "Bloqueie com uma ameaça."
+    }
+  ],
+  "summary": "Xeques, capturas e ameaças: confira os três antes de cada lance.",
+  "source": {
+    "type": "original"
+  }
+}

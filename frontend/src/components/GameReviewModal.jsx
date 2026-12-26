@@ -2,10 +2,12 @@ import { useState, useMemo, useEffect } from 'react'
 import { Chess } from 'chess.js'
 import ChessBoard from './ChessBoard'
 import { detectOpening } from '../utils/openings'
+import { mistakesToPuzzles } from '../utils/ownMistakes'
+import { addReviews, loadTraining, saveTraining } from '../utils/training'
 import {
   Trophy, Skull, Handshake, Target, X, Loader2, Sparkles, Brain,
   Crosshair, Zap, ThumbsUp, AlertTriangle, Flame, Diamond,
-  ChevronLeft, ChevronRight, SkipBack, SkipForward, Play
+  ChevronLeft, ChevronRight, SkipBack, SkipForward, Play, GraduationCap
 } from 'lucide-react'
 
 const RESULT_ICONS = {
@@ -83,6 +85,7 @@ function GameReviewModal({
   const [selectedError, setSelectedError] = useState(null)
   const [filterCategory, setFilterCategory] = useState(null)
   const [explainingMoveNumber, setExplainingMoveNumber] = useState(null)
+  const [savedForTraining, setSavedForTraining] = useState(false)
 
   // Fecha com Esc.
   useEffect(() => {
@@ -99,6 +102,7 @@ function GameReviewModal({
     setFilterCategory(null)
     setSelectedError(null)
     setExplainingMoveNumber(null)
+    setSavedForTraining(false)
   }, [review])
 
   // Detecta abertura localmente. Backend nao envia mais 'opening'.
@@ -120,6 +124,12 @@ function GameReviewModal({
     }
     return mine.filter(m => m.category === filterCategory)
   }, [allMoves, filterCategory])
+
+  const ownPuzzles = useMemo(() => mistakesToPuzzles(review), [review])
+
+  function handleTrainMistakes() {
+    setSavedForTraining(saveTraining(addReviews(loadTraining(), ownPuzzles)))
+  }
 
   if (!review && !loading) return null
 
@@ -344,6 +354,19 @@ function GameReviewModal({
                   <p className="text-[10px] text-slate-500 uppercase">Suas capturas</p>
                 </div>
               </div>
+            )}
+
+            {ownPuzzles.length > 0 && (
+              savedForTraining ? (
+                <p role="status" className="rounded-xl p-3 border bg-emerald-500/10 border-emerald-500/20 text-sm text-emerald-200">
+                  Pronto! As posições estão na Academia, em "Revisar meus erros".
+                </p>
+              ) : (
+                <button onClick={handleTrainMistakes} className="w-full rounded-xl p-3 border bg-violet-500/10 hover:bg-violet-500/20 border-violet-500/20 text-sm font-medium text-violet-200 flex items-center justify-center gap-2">
+                  <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                  {ownPuzzles.length === 1 ? 'Treinar meu erro na Academia' : `Treinar meus ${ownPuzzles.length} erros na Academia`}
+                </button>
+              )
             )}
 
             {filteredMoves.length > 0 && (

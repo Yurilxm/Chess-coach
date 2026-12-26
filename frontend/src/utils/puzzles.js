@@ -49,6 +49,9 @@ export const THEMES = {
   enPassant: { title: 'En passant', hint: 'O último lance do adversário foi um avanço duplo de peão.', why: 'A captura en passant só vale logo após o avanço duplo, e abre linhas inesperadas.' },
 }
 
+// Temas do treino recomendado (os demais sao raros demais para o comeco).
+export const CORE_THEMES = ['mateIn1', 'mateIn2', 'backRankMate', 'hangingPiece', 'fork', 'pin', 'skewer', 'discoveredAttack', 'trappedPiece', 'attraction', 'deflection', 'defensiveMove', 'promotion', 'pawnEndgame', 'rookEndgame']
+
 export const DIFFICULTIES = [
   { key: 'easy', title: 'Fácil', min: 0, max: 1000 },
   { key: 'medium', title: 'Médio', min: 1000, max: 1600 },

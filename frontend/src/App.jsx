@@ -200,6 +200,7 @@ function App() {
             {isAcademyMode ? (
               activeLesson ? (
                 <LessonView
+                  key={activeLesson.id}
                   lesson={activeLesson}
                   onBack={() => setActiveLesson(null)}
                 />

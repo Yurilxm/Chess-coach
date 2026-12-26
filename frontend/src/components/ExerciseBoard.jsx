@@ -3,7 +3,8 @@ import ChessBoard from './ChessBoard'
 import PromotionModal from './PromotionModal'
 
 /** Tabuleiro ligado a um usePuzzleSolver. */
-function ExerciseBoard({ solver, boardWidth = 440, highlight }) {
+function ExerciseBoard({ solver, boardWidth = 440 }) {
+  const highlight = solver.hintMove
   const autoShapes = useMemo(
     () => (highlight ? [{ orig: highlight.slice(0, 2), dest: highlight.slice(2, 4) || undefined, brush: 'green' }] : []),
     [highlight],

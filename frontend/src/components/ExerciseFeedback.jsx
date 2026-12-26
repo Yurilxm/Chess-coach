@@ -23,6 +23,7 @@ function ExerciseFeedback({ feedback, children }) {
       <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
       <div className="text-sm leading-relaxed space-y-1">
         <p>{feedback.message}</p>
+        {feedback.detail && <p className="opacity-80">{feedback.detail}</p>}
         {children}
       </div>
     </div>

@@ -1,0 +1,54 @@
+{
+  "id": "mate-rei-torre",
+  "level": "beginner",
+  "category": "finais",
+  "order": 2,
+  "title": "Mate com Rei e Torre",
+  "objective": "Dar o mate básico com a torre.",
+  "estimatedMinutes": 8,
+  "explanation": "A torre sozinha também não dá mate: rei e torre trabalham juntos.\n\n**1. Corte:** a torre fecha uma fileira ou coluna, e o rei adversário não consegue atravessar.\n**2. Aproxime** o seu rei até ficar frente a frente com o outro.\n**3. Xeque:** com os reis frente a frente, o xeque da torre empurra o rei para a borda. Na borda, é mate.",
+  "demo": {
+    "fen": "7k/R7/5K2/8/8/8/8/8 w - - 0 1",
+    "moves": [
+      "f6g6",
+      "h8g8",
+      "a7a8"
+    ],
+    "description": "O rei branco obriga o preto a ficar de frente, e a torre dá mate na última fileira.",
+    "result": "checkmate"
+  },
+  "exercises": [
+    {
+      "id": "ex1",
+      "type": "move",
+      "fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1",
+      "prompt": "Os reis estão frente a frente e o rei preto está na borda. Dê mate.",
+      "solution": [
+        "a1a8"
+      ],
+      "hint": "Dê xeque na fileira do rei preto.",
+      "success": "Mate! O seu rei tira as três casas de fuga.",
+      "failure": "Precisa ser xeque na 8ª fileira.",
+      "result": "checkmate"
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "7k/R7/5K2/8/8/8/8/8 w - - 0 1",
+      "prompt": "Mate em 2: primeiro coloque o rei no lugar certo.",
+      "solution": [
+        "f6g6",
+        "h8g8",
+        "a7a8"
+      ],
+      "hint": "O rei preto só pode ir para g8. Onde o seu rei deve estar nesse momento?",
+      "success": "O rei branco tirou as casas e a torre concluiu.",
+      "failure": "A torre já está bem. Falta o rei.",
+      "result": "checkmate"
+    }
+  ],
+  "summary": "Corte com a torre, fique frente a frente e dê xeque.",
+  "source": {
+    "type": "original"
+  }
+}

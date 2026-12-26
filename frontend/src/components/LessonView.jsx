@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import ChessBoard from './ChessBoard'
 import ExerciseBoard from './ExerciseBoard'
+import HintButton from './HintButton'
 import ExerciseFeedback from './ExerciseFeedback'
 import { useLesson } from '../hooks/useLesson'
 
@@ -44,7 +45,6 @@ function LessonView({ lesson, onBack }) {
     nextExercise,
     prevExercise,
     retryExercise,
-    showHint,
     demoNext,
     demoPrev,
     demoReset,
@@ -200,15 +200,7 @@ function LessonView({ lesson, onBack }) {
 
               {/* Botões */}
               <div className="flex flex-wrap gap-2">
-                {!hintVisible && currentExercise.hint && (
-                  <button
-                    onClick={showHint}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/20 transition-all flex items-center gap-1.5"
-                  >
-                    <Lightbulb className="w-3.5 h-3.5" />
-                    Dica
-                  </button>
-                )}
+                <HintButton solver={solver} />
                 {solver.mistakes > 0 && solver.status === 'solving' && (
                   <button
                     onClick={solver.reveal}

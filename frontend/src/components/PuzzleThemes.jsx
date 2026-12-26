@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { ratingOf } from '../utils/training'
 import { DIFFICULTIES, PUZZLE_GROUPS, PUZZLE_TOTAL, THEMES, countPuzzles } from '../utils/puzzles'
 
 /** Grade de temas para treinar, por dificuldade. */
-function PuzzleThemes({ onStart }) {
-  const [difficulty, setDifficulty] = useState(DIFFICULTIES[0])
+const ADAPTIVE = { key: 'auto', title: 'No meu nível', min: 0, max: 9999 }
+
+function PuzzleThemes({ training, onStart }) {
+  const [difficulty, setDifficulty] = useState(ADAPTIVE)
 
   return (
     <section aria-labelledby="puzzle-themes" className="flex flex-col gap-4">
@@ -13,7 +16,7 @@ function PuzzleThemes({ onStart }) {
           <p className="text-sm text-slate-400">{PUZZLE_TOTAL.toLocaleString('pt-BR')} puzzles de partidas reais.</p>
         </div>
         <div role="group" aria-label="Dificuldade" className="flex gap-1 bg-slate-900/80 rounded-xl p-1 ring-1 ring-white/10">
-          {DIFFICULTIES.map((d) => (
+          {[ADAPTIVE, ...DIFFICULTIES].map((d) => (
             <button
               key={d.key}
               onClick={() => setDifficulty(d)}
@@ -35,12 +38,12 @@ function PuzzleThemes({ onStart }) {
               return (
                 <button
                   key={theme}
-                  onClick={() => onStart({ theme, difficulty: difficulty.key })}
+                  onClick={() => onStart({ mode: 'theme', theme, difficulty: difficulty.key })}
                   disabled={count === 0}
                   className="text-left rounded-xl bg-slate-900/60 border border-white/10 hover:border-violet-500/40 hover:bg-slate-900 p-3 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <span className="block text-sm font-medium text-white">{THEMES[theme].title}</span>
-                  <span className="block text-xs text-slate-500 mt-0.5">{count} puzzles</span>
+                  <span className="block text-xs text-slate-500 mt-0.5">{count} puzzles{training.themes[theme] && ` · rating ${ratingOf(training, theme)}`}</span>
                 </button>
               )
             })}

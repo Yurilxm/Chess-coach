@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
+import { explainMistake } from '../utils/explain'
 import { applySetup, buildDests, turnFromFen, validateMove } from '../utils/lessonValidator'
 
 const REPLY_DELAY = 450
@@ -23,6 +24,8 @@ function initialState(exercise) {
     status: 'solving', // solving | replying | solved | revealed
     feedback: null,
     mistakes: 0,
+    hintLevel: 0, // 1 = ideia, 2 = peca, 3 = casa de destino
+    maxHint: 0,
     lastMove: exercise?.setup?.length ? squares(exercise.setup.at(-1)) : undefined,
     pendingPromotion: null,
     boardKey: 0,
@@ -36,7 +39,8 @@ function squares(uci) {
 function playUci(state, uci) {
   const chess = new Chess(state.fen)
   chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
-  return { ...state, fen: chess.fen(), ply: state.ply + 1, lastMove: squares(uci) }
+  // As dicas de peca e destino valem so para o lance atual
+  return { ...state, fen: chess.fen(), ply: state.ply + 1, lastMove: squares(uci), hintLevel: Math.min(state.hintLevel, 1) }
 }
 
 export function usePuzzleSolver(exercise, { onSolved, onMistake } = {}) {
@@ -86,14 +90,14 @@ export function usePuzzleSolver(exercise, { onSolved, onMistake } = {}) {
         mistakes: s.mistakes + (result.status === 'wrong' ? 1 : 0),
         boardKey: s.boardKey + 1, // devolve a peca para a casa de origem
         feedback: result.status === 'wrong'
-          ? { status: 'wrong', message: exercise.failure || 'Não é a solução. Tente de novo.' }
+          ? { status: 'wrong', message: exercise.failure || 'Não é a solução. Tente de novo.', detail: explainMistake(state.fen, from + to + (promotion || '')) }
           : { status: 'illegal', message: 'Lance ilegal.' },
       }))
       return
     }
 
     const done = isMate || state.ply + 1 >= line.length
-    if (done) callbacksRef.current.onSolved?.({ mistakes: state.mistakes })
+    if (done) callbacksRef.current.onSolved?.({ mistakes: state.mistakes, hints: state.maxHint })
     setState((s) => ({
       ...playUci(s, from + to + (promotion || '')),
       pendingPromotion: null,
@@ -102,7 +106,7 @@ export function usePuzzleSolver(exercise, { onSolved, onMistake } = {}) {
         ? { status: 'correct', message: exercise.success || 'Correto!' }
         : { status: 'progress', message: 'Boa! Continue: ainda há mais lances.' },
     }))
-  }, [exercise, line, state.fen, state.ply, state.status, state.mistakes])
+  }, [exercise, line, state.fen, state.ply, state.status, state.mistakes, state.maxHint])
 
   const choosePromotion = useCallback((code) => {
     if (state.pendingPromotion) tryMove(state.pendingPromotion.from, state.pendingPromotion.to, code)
@@ -110,6 +114,14 @@ export function usePuzzleSolver(exercise, { onSolved, onMistake } = {}) {
 
   const cancelPromotion = useCallback(() => {
     setState((s) => ({ ...s, pendingPromotion: null, boardKey: s.boardKey + 1 }))
+  }, [])
+
+  const showHint = useCallback(() => {
+    setState((s) => {
+      if (s.status !== 'solving') return s
+      const hintLevel = Math.min(3, s.hintLevel + 1)
+      return { ...s, hintLevel, maxHint: Math.max(s.maxHint, hintLevel) }
+    })
   }, [])
 
   const reveal = useCallback(() => {
@@ -129,6 +141,7 @@ export function usePuzzleSolver(exercise, { onSolved, onMistake } = {}) {
     [exercise],
   )
   const canMove = state.status === 'solving'
+  const nextMove = canMove ? line[state.ply] : null
   const dests = useMemo(
     () => (canMove && state.fen ? buildDests(state.fen) : new Map()),
     [canMove, state.fen],
@@ -144,13 +157,15 @@ export function usePuzzleSolver(exercise, { onSolved, onMistake } = {}) {
     boardKey: state.boardKey,
     pendingPromotion: state.pendingPromotion,
     isFinished: state.status === 'solved' || (state.status === 'revealed' && state.ply >= line.length),
-    nextMove: canMove ? line[state.ply] : null,
+    hintLevel: state.hintLevel,
+    hintMove: nextMove && state.hintLevel >= 2 ? nextMove.slice(0, state.hintLevel === 2 ? 2 : 4) : null,
     playerColor,
     turnColor: state.fen && turnFromFen(state.fen) === 'b' ? 'black' : 'white',
     dests,
     tryMove,
     choosePromotion,
     cancelPromotion,
+    showHint,
     reveal,
     reset,
   }

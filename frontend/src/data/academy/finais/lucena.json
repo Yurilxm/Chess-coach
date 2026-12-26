@@ -1,0 +1,71 @@
+{
+  "id": "lucena",
+  "level": "advanced",
+  "category": "finais",
+  "order": 4,
+  "title": "Posição de Lucena (a ponte)",
+  "objective": "Vencer o final de torre e peão quando o peão está na 7ª.",
+  "estimatedMinutes": 10,
+  "explanation": "É a vitória mais importante dos finais de torre. O seu peão está na 7ª fileira e o seu rei está na frente dele, mas não consegue sair por causa dos xeques.\n\n**A ponte:**\n**1.** Dê xeque para afastar o rei adversário.\n**2.** Leve a torre à 4ª fileira.\n**3.** Saia com o rei. Quando os xeques chegarem, a torre bloqueia.",
+  "demo": {
+    "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+    "moves": [
+      "c1d1",
+      "d8e7",
+      "d1d4",
+      "a2a1",
+      "b8c7",
+      "a1c1",
+      "c7b6",
+      "c1b1",
+      "b6c6",
+      "b1c1",
+      "c6b5",
+      "c1b1",
+      "d4b4"
+    ],
+    "description": "A torre na 4ª fileira espera o momento de bloquear o último xeque em b4."
+  },
+  "exercises": [
+    {
+      "id": "ex1",
+      "type": "move",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "prompt": "Passo 1: afaste o rei preto com um xeque.",
+      "solution": [
+        "c1d1"
+      ],
+      "hint": "O rei preto está na coluna d.",
+      "success": "O rei preto precisa se afastar do seu peão.",
+      "failure": "Precisa ser um xeque com a torre."
+    },
+    {
+      "id": "ex2",
+      "type": "move",
+      "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+      "prompt": "Passo 2: construa a ponte. Leve a torre à 4ª fileira.",
+      "solution": [
+        "d1d4"
+      ],
+      "hint": "A torre continua na coluna d e sobe até a 4ª fileira.",
+      "success": "De d4, a torre poderá bloquear os xeques.",
+      "failure": "A ponte se constrói na 4ª fileira."
+    },
+    {
+      "id": "ex3",
+      "type": "move",
+      "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1",
+      "prompt": "Passo 3: as pretas dão o último xeque. Bloqueie com a torre.",
+      "solution": [
+        "d4b4"
+      ],
+      "hint": "A torre já está na 4ª fileira: é só deslizar.",
+      "success": "A ponte está pronta: o peão vai promover.",
+      "failure": "Use a torre para bloquear."
+    }
+  ],
+  "summary": "Xeque, torre à 4ª fileira, rei sai e a torre bloqueia.",
+  "source": {
+    "type": "original"
+  }
+}

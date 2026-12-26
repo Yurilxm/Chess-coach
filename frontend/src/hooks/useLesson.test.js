@@ -8,6 +8,7 @@ vi.mock('./useAcademyProgress', () => {
     useAcademyProgress: () => ({
       markExerciseAttempt: vi.fn(),
       markLessonCompleted: vi.fn(),
+      getExerciseStats: () => null,
       getLessonProgress: vi.fn(() => null),
     })
   }

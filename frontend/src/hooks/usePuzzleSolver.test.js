@@ -29,7 +29,7 @@ describe('usePuzzleSolver', () => {
     act(() => result.current.tryMove('h6', 'f7'))
     expect(result.current.status).toBe('solved')
     expect(result.current.isFinished).toBe(true)
-    expect(onSolved).toHaveBeenCalledWith({ mistakes: 0 })
+    expect(onSolved).toHaveBeenCalledWith({ mistakes: 0, hints: 0 })
   })
 
   it('nao aceita um lance posterior da linha como primeiro lance', () => {
@@ -64,6 +64,22 @@ describe('usePuzzleSolver', () => {
     expect(result.current.feedback.status).toBe('wrong')
     act(() => result.current.tryMove('a7', 'a8', 'n'))
     expect(result.current.status).toBe('solved')
+  })
+
+  it('dicas: ideia, depois a peca, depois o destino; valem so para o lance atual', () => {
+    const onSolved = vi.fn()
+    const { result } = renderHook(() => usePuzzleSolver(SMOTHERED, { onSolved }))
+    act(() => result.current.showHint())
+    expect(result.current.hintMove).toBeNull()
+    act(() => result.current.showHint())
+    expect(result.current.hintMove).toBe('b3')
+    act(() => result.current.showHint())
+    expect(result.current.hintMove).toBe('b3g8')
+    act(() => result.current.tryMove('b3', 'g8'))
+    act(() => vi.advanceTimersByTime(500))
+    expect(result.current.hintMove).toBeNull()
+    act(() => result.current.tryMove('h6', 'f7'))
+    expect(onSolved).toHaveBeenCalledWith({ mistakes: 0, hints: 3 })
   })
 
   it('reveal reproduz a linha e nao conta como resolvido', () => {

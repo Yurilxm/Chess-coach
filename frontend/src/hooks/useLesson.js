@@ -1,8 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import { useAcademyProgress } from './useAcademyProgress'
 import { usePuzzleSolver } from './usePuzzleSolver'
 
+
+// Retoma no primeiro exercicio ainda nao resolvido.
+function firstPending(lesson, progress) {
+  const i = (lesson?.exercises || []).findIndex((e) => !progress.getExerciseStats(lesson.id, e.id)?.correct)
+  return Math.max(0, i)
+}
 
 /**
  * Estado de uma licao: exercicio atual, tentativas, feedback.
@@ -12,8 +18,7 @@ import { usePuzzleSolver } from './usePuzzleSolver'
 export function useLesson(lesson, onBack) {
   const progress = useAcademyProgress()
 
-  const [exerciseIndex, setExerciseIndex] = useState(0)
-  const [hintVisible, setHintVisible] = useState(false)
+  const [exerciseIndex, setExerciseIndex] = useState(() => firstPending(lesson, progress))
   const [demoStep, setDemoStep] = useState(0)
 
   const exercises = useMemo(() => lesson?.exercises || [], [lesson])
@@ -23,18 +28,6 @@ export function useLesson(lesson, onBack) {
     onSolved: () => progress.markExerciseAttempt(lesson.id, currentExercise.id, true),
     onMistake: () => progress.markExerciseAttempt(lesson.id, currentExercise.id, false),
   })
-
-  // Reset quando troca de licao
-  useEffect(() => {
-    setExerciseIndex(0)
-    setHintVisible(false)
-    setDemoStep(0)
-  }, [lesson?.id])
-
-  // Reset quando troca de exercicio
-  useEffect(() => {
-    setHintVisible(false)
-  }, [exerciseIndex])
 
   /**
    * Avanca para o proximo exercicio. Se for o ultimo, marca a licao
@@ -52,13 +45,6 @@ export function useLesson(lesson, onBack) {
   const prevExercise = useCallback(() => {
     if (exerciseIndex > 0) setExerciseIndex((i) => i - 1)
   }, [exerciseIndex])
-
-  /**
-   * Revela a dica do exercicio atual.
-   */
-  const showHint = useCallback(() => {
-    setHintVisible(true)
-  }, [])
 
   /**
    * Demo: avanca um passo. Usado pelos controles de playback da demonstracao.
@@ -115,7 +101,7 @@ export function useLesson(lesson, onBack) {
     // Tabuleiro e feedback
     solver,
     feedback: solver.feedback,
-    hintVisible,
+    hintVisible: solver.hintLevel > 0,
 
     // Demo
     demoFen,
@@ -130,7 +116,7 @@ export function useLesson(lesson, onBack) {
     nextExercise,
     prevExercise,
     retryExercise: solver.reset,
-    showHint,
+    showHint: solver.showHint,
     demoNext,
     demoPrev,
     demoReset,
