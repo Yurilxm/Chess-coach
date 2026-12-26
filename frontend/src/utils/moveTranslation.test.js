@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   pieceNamePt, describeMoveObject, describeUciMove,
-  explainMoveHeuristic, getOptionInsight,
 } from './moveTranslation'
 
 describe('pieceNamePt', () => {
@@ -63,38 +62,3 @@ describe('describeUciMove', () => {
   })
 })
 
-describe('explainMoveHeuristic', () => {
-  it('retorna string vazia para null', () => {
-    expect(explainMoveHeuristic(null)).toBe('')
-  })
-  it('roque tem frase especifica', () => {
-    expect(explainMoveHeuristic({ san: 'O-O' })).toContain('segura')
-  })
-  it('xeque-mate tem frase especifica', () => {
-    const info = { san: 'Qh5#', piece: 'q', from: 'd1', to: 'h5' }
-    expect(explainMoveHeuristic(info)).toContain('xeque-mate')
-  })
-  it('xeque simples tem frase especifica', () => {
-    const info = { san: 'Qh5+', piece: 'q', from: 'd1', to: 'h5' }
-    expect(explainMoveHeuristic(info)).toContain('xeque')
-  })
-  it('lance para o centro menciona controle', () => {
-    const info = { san: 'e4', piece: 'p', from: 'e2', to: 'e4' }
-    expect(explainMoveHeuristic(info)).toContain('centro')
-  })
-})
-
-describe('getOptionInsight', () => {
-  it('indice 0 retorna Melhor lance', () => {
-    expect(getOptionInsight(0).label).toBe('Melhor lance')
-  })
-  it('indice 1 retorna Segunda opcao', () => {
-    expect(getOptionInsight(1).label).toBe('Segunda opção')
-  })
-  it('indice 2 retorna Terceira opcao', () => {
-    expect(getOptionInsight(2).label).toBe('Terceira opção')
-  })
-  it('indice fora do range retorna a ultima opcao', () => {
-    expect(getOptionInsight(99).label).toBe('Terceira opção')
-  })
-})

@@ -56,8 +56,9 @@ if (Test-Path $reqFile) {
 
     if ($currentHash -ne $lastHash) {
         Write-Host "Instalando dependencias do backend..." -ForegroundColor Yellow
-        pip install -r $reqFile | Out-Null
-        $currentHash | Set-Content $marker
+        pip install -r $reqFile -r "$backendDir\requirements-dev.txt" | Out-Null
+        if ($LASTEXITCODE -eq 0) { $currentHash | Set-Content $marker }
+        else { Write-Host "ERRO: falha ao instalar as dependencias do backend." -ForegroundColor Red; exit 1 }
     }
 }
 

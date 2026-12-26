@@ -3,7 +3,6 @@ import { Chess } from 'chess.js'
 import {
   applySetup,
   buildDests,
-  fenAfterMove,
   turnFromFen,
   validateMove,
 } from './lessonValidator'
@@ -125,20 +124,6 @@ describe('buildDests', () => {
   })
 })
 
-
-describe('fenAfterMove', () => {
-  it('devolve FEN apos o lance', () => {
-    const chess = new Chess(START_FEN)
-    const fen = fenAfterMove(chess, 'e2', 'e4', undefined)
-    expect(fen).not.toBe(START_FEN)
-    expect(chess.fen()).toBe(START_FEN)  // chess original nao mudou
-  })
-
-  it('lance ilegal devolve null', () => {
-    const chess = new Chess(START_FEN)
-    expect(fenAfterMove(chess, 'e2', 'e5', undefined)).toBeNull()
-  })
-})
 
 
 describe('turnFromFen', () => {

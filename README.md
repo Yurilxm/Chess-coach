@@ -8,10 +8,12 @@ Treinador pessoal de xadrez com análise do Stockfish, IA (Gemini) e uma Academi
 - **Análise com Stockfish** — top 3 lances recomendados + avaliação da posição
 - **Explicações com IA (Gemini)** — cada lance ganha uma explicação em linguagem natural
 - **Modo Editor** — monte posições via FEN ou arrastando peças para estudo dirigido
-- **Modo Bot** — jogue contra o Stockfish com 14 níveis de dificuldade (rating 200 a 3000)
+- **Modo Bot** — jogue contra o Stockfish com 8 níveis, de quem deixa peças soltas ao Stockfish completo; dá para voltar lances e desistir
 - **Revisão pós-partida** — relatório completo com precisão, classificação de cada lance e estatísticas
 - **Histórico de partidas** — as 50 partidas mais recentes ficam salvas no navegador
-- **Academia de Xadrez** — centenas de lições interativas divididas em níveis e categorias, incluindo centenas de puzzles reais do Lichess (Garfo, Cravada, Mate em 1, 2 e 3, Finais, etc.)
+- **Academia de Xadrez** — trilha de estudo com lições e 6.335 puzzles reais do Lichess em 33 temas, com dicas em 3 níveis, explicação da solução e rating por tema
+- **Revisão de erros** — puzzles errados voltam em 1, 3, 7 e 21 dias; os erros das suas partidas também viram exercícios
+- **Celular** — tabuleiro responsivo, sons e lance por digitação
 - **Pré-jogadas** — fila de lances planejados enquanto o bot pensa
 
 ### Classificação de lances
@@ -66,8 +68,8 @@ O binário **não está no repositório**. Baixe em https://stockfishchess.org/d
 | SO | Procedimento |
 |----|--------------|
 | Windows | Extraia `stockfish-windows-x86-64-avx2.exe` para `backend/engine/stockfish.exe` |
-| macOS | `brew install stockfish` (ajuste `STOCKFISH_PATH` em `backend/config/settings.py`) |
-| Linux | `sudo apt install stockfish` (mesmo ajuste) |
+| macOS | `brew install stockfish` (encontrado sozinho no PATH) |
+| Linux | `sudo apt install stockfish` (se não for encontrado, defina `STOCKFISH_PATH=/usr/games/stockfish` no `.env`) |
 
 ### 4. Iniciar com o script (recomendado — Windows)
 
@@ -119,6 +121,22 @@ npm run dev
 
 Aplicação em http://localhost:5173.
 
+### 6. Docker
+
+```bash
+docker compose up --build
+```
+
+Aplicação em http://localhost:3000. O `.env` da raiz é opcional.
+
+### Variáveis opcionais do `.env`
+
+| Variável | Uso |
+|----------|-----|
+| `STOCKFISH_PATH` | Caminho do binário do Stockfish |
+| `CORS_ORIGINS` | Endereços que podem chamar a API, separados por vírgula |
+| `COACH_REQUESTS_PER_MINUTE` | Limite de pedidos ao Gemini por minuto (padrão 20) |
+
 ## Como usar
 
 1. Abra http://localhost:5173.
@@ -147,8 +165,8 @@ Um comando, na raiz do projeto:
 
 Isso roda:
 
-- **Backend** — `pytest` no `backend/venv` (101 testes)
-- **Frontend** — `vitest` em `frontend/` (1.391 testes)
+- **Backend** — `pytest` no `backend/venv`
+- **Frontend** — `vitest` em `frontend/`
 
 O frontend inclui o `academyContent.test.js` que varre todos os JSONs da Academia garantindo que FENs e soluções estão corretos.
 
@@ -161,7 +179,8 @@ O frontend inclui o `academyContent.test.js` que varre todos os JSONs da Academi
 
 ### Frontend
 
-- **`data/academy/`** — Banco de dados em JSON com todas as lições e puzzles.
+- **`data/academy/`** — Lições em JSON. A ordem de estudo fica em `data/learningPath.js`.
+- **`data/puzzles/`** — Catálogo gerado por `scripts/import_puzzles.py`, um arquivo por tema, baixado só quando aberto.
 - **`hooks/`** — Isolam a lógica de estado (jogo, editor, academia, etc).
 - **`components/`** — Apresentação (ChessBoard, AcademyView, etc).
 
@@ -187,6 +206,10 @@ chess-coach/
 ├── test.ps1                # Script de testes
 └── README.md
 ```
+
+## Créditos
+
+Puzzles do [banco aberto do Lichess](https://database.lichess.org/#puzzles) (CC0).
 
 ## Licença
 

@@ -11,8 +11,8 @@ import os
 
 # Precisa estar setado ANTES de importar services que criam clients
 # no module level (ex: coach_service.py instancia genai.Client no import).
-os.environ.setdefault("GEMINI_API_KEY", "test-dummy-key")
-os.environ.setdefault("GEMINI_MODEL", "test-dummy-model")
+os.environ["GEMINI_API_KEY"] = "test-dummy-key"  # nunca a chave real
+os.environ["GEMINI_MODEL"] = "test-dummy-model"
 
 import pytest
 

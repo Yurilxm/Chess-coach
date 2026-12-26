@@ -1,10 +1,32 @@
 import os
+import shutil
 from dotenv import load_dotenv
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(BASE_DIR, '..', '.env'))
 
-STOCKFISH_PATH = os.path.join(BASE_DIR, "engine", "stockfish.exe")
+
+
+def _find_stockfish():
+    """STOCKFISH_PATH > backend/engine > PATH do sistema."""
+    local = os.path.join(BASE_DIR, "engine", "stockfish.exe" if os.name == "nt" else "stockfish")
+    return os.getenv("STOCKFISH_PATH") or (local if os.path.exists(local) else shutil.which("stockfish")) or local
+
+
+STOCKFISH_PATH = _find_stockfish()
+
+# Origens que podem chamar a API pelo navegador, separadas por virgula
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173,http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if origin.strip()
+]
+
+# Pedidos por minuto ao coach: protege a cota do Gemini
+COACH_REQUESTS_PER_MINUTE = int(os.getenv("COACH_REQUESTS_PER_MINUTE", "20"))
 
 ANALYSIS_DEPTH = 16
 MULTI_PV = 3

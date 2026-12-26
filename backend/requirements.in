@@ -1,0 +1,7 @@
+# Dependencias diretas. Para gerar o requirements.txt com as versoes exatas:
+#   (venv limpo) pip install -r requirements.in && pip freeze > requirements.txt
+chess
+fastapi
+google-genai
+python-dotenv
+uvicorn

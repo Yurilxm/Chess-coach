@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import os
-from config.settings import STOCKFISH_PATH
+from config.settings import CORS_ORIGINS, STOCKFISH_PATH
 
 from api.analyze import router as analyze_router
 from api.play import router as play_router
@@ -12,10 +12,10 @@ app = FastAPI(title="Chess Coach API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(analyze_router)

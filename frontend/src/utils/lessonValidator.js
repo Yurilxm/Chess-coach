@@ -122,28 +122,6 @@ export function validateMove(chess, from, to, promotion, expected) {
 }
 
 
-/**
- * Devolve o FEN imediatamente apos um lance, sem alterar o chess recebido.
- */
-export function fenAfterMove(chess, from, to, promotion) {
-  const fenBackup = chess.fen()
-  try {
-    const input = { from, to }
-    if (promotion) input.promotion = promotion
-    const moved = chess.move(input)
-    if (!moved) {
-      chess.load(fenBackup)
-      return null
-    }
-    const result = chess.fen()
-    chess.undo()
-    return result
-  } catch {
-    chess.load(fenBackup)
-    return null
-  }
-}
-
 
 /**
  * Calcula os destinos possiveis a partir de um FEN para o Chessground.

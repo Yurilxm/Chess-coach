@@ -1,5 +1,5 @@
 # Python
-__pycache__
+**/__pycache__
 *.pyc
 *.pyo
 .pytest_cache
@@ -9,15 +9,17 @@ dist
 build
 
 # Virtual environments
-venv/
-.env/
-.venv/
-env/
+**/venv
+**/.venv
+
+# Segredos
+**/.env
+**/.env.*
 
 # Node
-node_modules/
+**/node_modules
 npm-debug.log*
-dist/
+**/dist
 build/
 
 # IDE
@@ -28,6 +30,7 @@ build/
 
 # Git
 .git/
+.jarvis/
 .gitignore
 
 # OS
@@ -43,9 +46,10 @@ logs/
 # Docker
 Dockerfile
 docker-compose.yml
-nginx.conf
 .dockerignore
 
 # Local config
 local_settings.py
 .env.local
+# Binario do Windows
+backend/engine/
