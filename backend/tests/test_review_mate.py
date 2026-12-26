@@ -3,7 +3,7 @@ Testes de borda do review_service.
 
 Cobrem:
 - Engine devolvendo Mate (Centipawn=None) — bug do None - int
-- Regressao: engine_analysis deve ser chamada com depth=6
+- Regressao: engine_analysis deve ser chamada com REVIEW_DEPTH
 - Lance ilegal no historico — deve ser ignorado
 - UCI malformado — deve ser ignorado
 
@@ -11,7 +11,8 @@ Todos usam engine mockada. NAO chama Stockfish real.
 """
 
 import pytest
-from services.review_service import review_game
+from config.settings import ANALYSIS_DEPTH
+from services.review_service import REVIEW_DEPTH, review_game
 
 
 class FakeEngine:
@@ -102,26 +103,21 @@ def test_review_cp_before_e_cp_after_ambos_none(mock_engine, partida_pastor):
 
 
 # ============================================================
-# Regressao: depth=6 (Fase 3.A fez review cair no depth default 16)
+# Regressao: a revisao usa profundidade propria, nunca ANALYSIS_DEPTH
 # ============================================================
 
-def test_review_chama_engine_com_depth_6(mock_engine, partida_pastor):
-    """Todas as chamadas ao engine_analysis no review devem usar depth=6.
-
-    Isso previne a regressao onde o review voltou a usar o depth default
-    (ANALYSIS_DEPTH=16), tornando-o 30-50x mais lento.
-    """
+def test_review_usa_profundidade_reduzida(mock_engine, partida_pastor):
+    """Cada posicao e avaliada uma vez so, sempre com REVIEW_DEPTH."""
     engine = FakeEngine()
     mock_engine(engine)
 
     review_game(partida_pastor, "w")
 
-    assert len(engine.calls) >= 2, "deve ter chamado a engine pelo menos 2 vezes"
-
+    # 7 lances = 8 posicoes, e a final (mate) nao precisa de engine.
+    assert len(engine.calls) == len(partida_pastor)
+    assert REVIEW_DEPTH < ANALYSIS_DEPTH
     for call in engine.calls:
-        assert call.get("depth") == 6, (
-            f"chamada sem depth=6 (regressao!): {call}"
-        )
+        assert call.get("depth") == REVIEW_DEPTH
 
 
 # ============================================================

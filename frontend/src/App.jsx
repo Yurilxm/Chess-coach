@@ -37,7 +37,7 @@ function App() {
 
   const { analysis, loading, error, analyze, clear } = useStockfishAnalysis()
   const { coachExplanation, coachLoading, explainMove, clearCoach } = useCoach()
-  const { review, reviewLoading, requestReview, clearReview } = useGameReview()
+  const { review, reviewLoading, reviewError, requestReview, clearReview } = useGameReview()
 
   const activeFen = mode === 'editor' ? editor.fen : game.fen
 
@@ -69,7 +69,9 @@ function App() {
 
   const gameReset = game.reset
   const gameSetPlayerColor = game.setPlayerColor
+  const botCancel = bot.cancel
   useEffect(() => {
+    botCancel()
     if (mode === 'bot') gameReset()
     gameSetPlayerColor(null)
     setBotGameStarted(false)
@@ -77,7 +79,7 @@ function App() {
     matchSavedRef.current = false
     reviewRequestedRef.current = false
     setActiveLesson(null)
-  }, [mode, gameReset, gameSetPlayerColor, clearReview])
+  }, [mode, gameReset, gameSetPlayerColor, clearReview, botCancel])
 
   function handleStartBotGame() {
     if (!game.playerColor) return
@@ -85,38 +87,30 @@ function App() {
     matchSavedRef.current = false
     reviewRequestedRef.current = false
     clearReview()
-    if (game.playerColor === 'b') {
-      const timer = setTimeout(() => {
-        bot.requestMove(game.fen, game.history).then((result) => {
-          if (result?.from_square && result?.to_square) {
-            game.attemptMove(result.from_square, result.to_square, { skipColorCheck: true, promotion: result.promotion })
-            setTimeout(() => game.executeNextPremove(), 100)
-          }
-        })
-      }, 500)
-      return () => clearTimeout(timer)
-    }
+    // Se o jogador e das pretas, o efeito abaixo ja pede o primeiro lance.
   }
 
   const botThinking = bot.thinking
+  const botError = bot.error
   const botRequestMove = bot.requestMove
   const gameAttemptMove = game.attemptMove
   const gameExecuteNextPremove = game.executeNextPremove
   useEffect(() => {
     if (mode !== 'bot' || !botGameStarted || game.isGameOver || !game.playerColor) return
     const botColor = game.playerColor === 'w' ? 'b' : 'w'
-    if (game.turn !== botColor || botThinking) return
+    if (game.turn !== botColor || botThinking || botError) return
 
     const timer = setTimeout(() => {
-      botRequestMove(game.fen, historyRef.current).then((result) => {
+      const fen = game.fen
+      botRequestMove(fen, historyRef.current).then((result) => {
         if (result?.from_square && result?.to_square) {
-          gameAttemptMove(result.from_square, result.to_square, { skipColorCheck: true, promotion: result.promotion })
+          gameAttemptMove(result.from_square, result.to_square, { skipColorCheck: true, promotion: result.promotion, expectedFen: fen })
           setTimeout(() => gameExecuteNextPremove(), 100)
         }
       })
     }, 400)
     return () => clearTimeout(timer)
-  }, [game.fen, game.turn, game.isGameOver, game.playerColor, mode, botGameStarted, botThinking, botRequestMove, gameAttemptMove, gameExecuteNextPremove])
+  }, [game.fen, game.turn, game.isGameOver, game.playerColor, mode, botGameStarted, botThinking, botError, botRequestMove, gameAttemptMove, gameExecuteNextPremove])
 
   useEffect(() => {
     if (mode !== 'bot' || !botGameStarted || !game.isGameOver) return
@@ -140,8 +134,9 @@ function App() {
   }, [analysis, activeFen, explainMove])
 
   function handleAnalyze() { clearCoach(); analyze(activeFen); }
-  function handleImportFen(fen) { mode === 'editor' ? editor.loadFen(fen) : game.loadFen(fen); }
+  function handleImportFen(fen) { return mode === 'editor' ? editor.loadFen(fen) : game.loadFen(fen) }
   function handleBotReset() {
+    bot.cancel()
     game.reset(); game.setPlayerColor(null); setBotGameStarted(false); clearReview();
     matchSavedRef.current = false; reviewRequestedRef.current = false;
   }
@@ -249,11 +244,23 @@ function App() {
                     <span className="text-xs text-cyan-300">Bot está pensando...</span>
                   </div>
                 )}
+                {isBotMode && bot.error && (
+                  <div role="alert" className="bg-rose-500/10 rounded-xl border border-rose-500/20 p-3 flex items-center justify-between gap-3">
+                    <span className="text-xs text-rose-300">{bot.error}</span>
+                    <button onClick={bot.clearError} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white flex-shrink-0">Tentar de novo</button>
+                  </div>
+                )}
+                {isBotMode && reviewError && (
+                  <div role="alert" className="bg-rose-500/10 rounded-xl border border-rose-500/20 p-3 flex items-center justify-between gap-3">
+                    <span className="text-xs text-rose-300">{reviewError}</span>
+                    <button onClick={() => requestReview(game.history, game.playerColor)} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white flex-shrink-0">Tentar de novo</button>
+                  </div>
+                )}
                 <button onClick={handleAnalyze} disabled={!activeFen || loading} className="w-full px-6 py-4 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold rounded-2xl transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 hover:-translate-y-0.5 text-base flex items-center justify-center gap-3">
                   <Brain className="w-5 h-5" /> {loading ? 'Analisando...' : 'Analisar posição'}
                 </button>
                 <AnalysisPanel fen={activeFen} analysis={analysis} loading={loading} error={error} selected={selectedMoveIndex} onSelect={handleSelectMove} coachExplanation={coachExplanation} coachLoading={coachLoading} />
-                <AdvancedTools fen={activeFen} onImportFen={handleImportFen} />
+                <AdvancedTools fen={activeFen} onImportFen={handleImportFen} canImport={!isBotMode} />
                 {!analysis && !loading && !error && (
                   <div className="text-center py-12">
                     <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4 ring-1 ring-white/10">

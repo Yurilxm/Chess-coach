@@ -156,7 +156,7 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
         </div>
 
         <ChessBoard
-          fen={game.fen}
+          fen={game.displayFen}
           orientation={boardOrientation}
           boardWidth={boardWidth}
           turnColor={turnColorForBoard}

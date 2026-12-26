@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { ChevronDown, Copy, Upload, Check, Settings2 } from 'lucide-react'
 
-function AdvancedTools({ fen, onImportFen }) {
+function AdvancedTools({ fen, onImportFen, canImport = true }) {
   const [open, setOpen] = useState(false)
   const [fenInput, setFenInput] = useState('')
   const [copied, setCopied] = useState(false)
+  const [importError, setImportError] = useState(false)
 
   function copyFen() {
     if (!fen) return
@@ -15,7 +16,11 @@ function AdvancedTools({ fen, onImportFen }) {
 
   function handleImport() {
     if (!fenInput.trim()) return
-    onImportFen(fenInput.trim())
+    if (onImportFen(fenInput.trim()) === false) {
+      setImportError(true)
+      return
+    }
+    setImportError(false)
     setFenInput('')
     setOpen(false)
   }
@@ -54,13 +59,13 @@ function AdvancedTools({ fen, onImportFen }) {
             </div>
           )}
 
-          <div>
+          {canImport && <div>
             <p className="text-xs text-slate-500 mb-2">Importar posição (FEN)</p>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={fenInput}
-                onChange={(e) => setFenInput(e.target.value)}
+                onChange={(e) => { setFenInput(e.target.value); setImportError(false) }}
                 onKeyDown={(e) => e.key === 'Enter' && handleImport()}
                 placeholder="Cole o FEN..."
                 className="flex-1 bg-slate-950/60 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all border border-white/10"
@@ -74,7 +79,10 @@ function AdvancedTools({ fen, onImportFen }) {
                 Importar
               </button>
             </div>
-          </div>
+            {importError && (
+              <p role="alert" className="text-xs text-rose-300 mt-2">FEN inválido. Confira a posição e tente de novo.</p>
+            )}
+          </div>}
         </div>
       )}
     </div>

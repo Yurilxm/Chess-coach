@@ -59,21 +59,22 @@ def classify_move(uci, best_move, cp_loss, is_player, is_sacrifice=False):
     if not is_player:
         return 'opponent'
 
-    abs_loss = abs(cp_loss)
+    # cp_loss negativo = posicao melhorou, logo nao houve perda.
+    loss = max(0, cp_loss)
 
     # Brilhante: sacrificio que mantem a avaliacao da posicao.
-    if is_sacrifice and abs_loss < 30:
+    if is_sacrifice and loss < 30:
         return 'brilliant'
 
     if uci == best_move:
         return 'best'
-    if abs_loss < 20:
+    if loss < 20:
         return 'excellent'
-    elif abs_loss < 50:
+    elif loss < 50:
         return 'good'
-    elif abs_loss < 100:
+    elif loss < 100:
         return 'inaccuracy'
-    elif abs_loss < 200:
+    elif loss < 200:
         return 'mistake'
     else:
         return 'blunder'

@@ -69,7 +69,10 @@ def test_xeque_mate_retorna_imediato(fen_checkmate, mock_engine):
     engine = mock_engine(FakeStockfishEngine())
     resultado = analyze_position(fen_checkmate)
     assert resultado["best_move"] is None
-    assert resultado["evaluation"] == {"type": "mate", "value": 0}
+    assert resultado["evaluation"]["type"] == "mate"
+    assert resultado["evaluation"]["value"] == 0
+    vencedor = "b" if fen_checkmate.split(" ")[1] == "w" else "w"
+    assert resultado["evaluation"]["winner"] == vencedor
     assert "Xeque-mate!" in resultado["warnings"]
     # engine nao deve ter sido usada
     assert engine.set_fen_calls == []

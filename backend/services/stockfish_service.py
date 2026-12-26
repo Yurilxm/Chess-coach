@@ -70,7 +70,8 @@ def analyze_position(fen: str, depth: int = ANALYSIS_DEPTH, multi_pv: int = MULT
         pos_info = get_position_info(fen)
         if pos_info:
             if pos_info["is_checkmate"]:
-                return {"best_move": None, "evaluation": {"type": "mate", "value": 0}, "top_moves": [], "lines": [], "warnings": ["Xeque-mate!"]}
+                winner = "b" if pos_info["turn"] == "white" else "w"
+                return {"best_move": None, "evaluation": {"type": "mate", "value": 0, "winner": winner}, "top_moves": [], "lines": [], "warnings": ["Xeque-mate!"]}
             if pos_info["is_stalemate"]:
                 return {"best_move": None, "evaluation": {"type": "cp", "value": 0}, "top_moves": [], "lines": [], "warnings": ["Empate por afogamento."]}
             if pos_info["is_insufficient_material"]:

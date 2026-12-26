@@ -25,14 +25,14 @@ function EvalBar({ evaluation, orientation = 'vertical' }) {
 
   return (
     <div className="hidden sm:flex flex-col items-center gap-2 w-9 flex-shrink-0">
-      <span className="text-[10px] font-bold text-slate-300">B</span>
+      <span className="text-[10px] font-bold text-slate-300" title="Pretas">P</span>
       <div className="relative flex-1 w-4 min-h-[480px] rounded-full overflow-hidden ring-1 ring-white/10 bg-slate-600">
         <div
           className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-white to-slate-100 transition-all duration-500 ease-out"
           style={{ height: `${whitePercent}%` }}
         />
       </div>
-      <span className="text-[10px] font-bold text-slate-300">P</span>
+      <span className="text-[10px] font-bold text-slate-300" title="Brancas">B</span>
       {evaluation && (
         <span className="text-[11px] font-mono font-bold text-slate-200 bg-slate-800/80 rounded-md px-1.5 py-0.5">
           {scoreLabel}

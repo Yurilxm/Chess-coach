@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  formatEvalScore, evalToWhitePercent, evalDescriptionPt,
+  formatEvalScore, evalToWhitePercent, evalDescriptionPt, getRiskText,
 } from './evaluation'
 
 describe('formatEvalScore', () => {
@@ -66,5 +66,35 @@ describe('evalDescriptionPt', () => {
   })
   it('cp -400 e vencedora para pretas', () => {
     expect(evalDescriptionPt({ type: 'cp', value: -400 })).toContain('pretas')
+  })
+})
+
+describe('mate ja dado (value 0)', () => {
+  it('usa o vencedor, nao o sinal', () => {
+    const w = { type: 'mate', value: 0, winner: 'w' }
+    const b = { type: 'mate', value: 0, winner: 'b' }
+    expect(evalToWhitePercent(w)).toBe(97)
+    expect(evalToWhitePercent(b)).toBe(3)
+    expect(evalDescriptionPt(w)).toBe('Xeque-mate das brancas')
+    expect(evalDescriptionPt(b)).toBe('Xeque-mate das pretas')
+  })
+})
+
+describe('getRiskText', () => {
+  const lines = (...cps) => cps.map((value) => ({ evaluation: { type: 'cp', value } }))
+
+  it('alerta para brancas e pretas quando a segunda opcao e muito pior', () => {
+    expect(getRiskText(lines(200, -100), 0, 'w')).toContain('muito inferior')
+    expect(getRiskText(lines(-200, 100), 0, 'b')).toContain('muito inferior')
+  })
+  it('alerta quando a opcao escolhida e muito pior, nas duas cores', () => {
+    expect(getRiskText(lines(200, -100), 1, 'w')).toContain('muito inferior')
+    expect(getRiskText(lines(-200, 100), 1, 'b')).toContain('muito inferior')
+  })
+  it('opcoes proximas', () => {
+    expect(getRiskText(lines(20, 10), 1, 'w')).toContain('quase tão boa')
+  })
+  it('sem segunda linha', () => {
+    expect(getRiskText(lines(20), 0, 'w')).toContain('indisponível')
   })
 })

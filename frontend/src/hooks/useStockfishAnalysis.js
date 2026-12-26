@@ -54,6 +54,10 @@ export function useStockfishAnalysis() {
   }, [])
 
   const clear = useCallback(() => {
+    // Sem abortar, a resposta da posicao anterior apareceria na nova.
+    abortRef.current?.abort()
+    abortRef.current = null
+    setLoading(false)
     setAnalysis(null)
     setError(null)
   }, [])

@@ -87,8 +87,10 @@ def test_threshold_200_is_blunder():
     assert classify_move("e2e4", "d2d4", 200, True) == "blunder"
 
 
-def test_cp_loss_negativo_e_tratado_como_absoluto():
-    assert classify_move("e2e4", "d2d4", -30, True) == "good"
+def test_ganho_de_avaliacao_nunca_e_erro():
+    """cp_loss negativo = posicao melhorou. Antes virava 'blunder' via abs()."""
+    assert classify_move("e2e4", "d2d4", -30, True) == "excellent"
+    assert classify_move("e2e4", "d2d4", -250, True) == "excellent"
 
 
 def test_best_move_vazio_retorna_best():

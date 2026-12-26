@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { createChess, START_FEN, buildDests, computeEditorDests, applyVirtualMove } from '../utils/chessHelpers'
 
 
@@ -98,6 +98,18 @@ export function useChessGame(initialFen) {
     return filtered
   }, [fen, playerColor])
 
+  // Posicao que o tabuleiro deve MOSTRAR: a real mais os lances ainda nao
+  // confirmados (pre-jogadas e promocao aguardando escolha). O Chessground move
+  // a peca sozinho ao soltar; como isto e derivado do estado, cancelar qualquer
+  // um deles muda o FEN e devolve a peca para a casa de origem.
+  const displayFen = useMemo(() => {
+    if (premoveQueue.length === 0 && !pendingPromotion) return fen
+    const virtual = createChess(fen)
+    for (const pm of premoveQueue) applyVirtualMove(virtual, pm.from, pm.to, pm.promotion)
+    if (pendingPromotion) applyVirtualMove(virtual, pendingPromotion.from, pendingPromotion.to, 'p')
+    return virtual.fen()
+  }, [fen, premoveQueue, pendingPromotion])
+
   const executeNextPremove = useCallback(() => {
     const queue = premoveQueueRef.current
     if (queue.length === 0) return null
@@ -129,6 +141,8 @@ export function useChessGame(initialFen) {
 
   const attemptMove = useCallback((from, to, options = {}) => {
     const chess = chessRef.current
+    // Lance calculado para uma posicao que ja nao e a atual
+    if (options.expectedFen && options.expectedFen !== chess.fen()) return { illegal: true }
     const piece = chess.get(from)
 
     if (!options.skipColorCheck && playerColor && piece?.color !== playerColor) {
@@ -195,15 +209,21 @@ export function useChessGame(initialFen) {
   }, [refreshFromChess, clearPremoves])
 
   const loadFen = useCallback((newFen) => {
-    if (!newFen || newFen === chessRef.current.fen()) return
+    if (!newFen) return false
+    if (newFen === chessRef.current.fen()) return true
+    let loaded
     try {
-      chessRef.current.load(newFen)
-      setLastMove(null)
-      refreshFromChess()
+      loaded = createChess(newFen)
     } catch {
-      // FEN invalido
+      return false // FEN invalido: mantem a partida atual
     }
-  }, [refreshFromChess])
+    chessRef.current = loaded
+    setLastMove(null)
+    setPendingPromotion(null)
+    clearPremoves()
+    refreshFromChess()
+    return true
+  }, [refreshFromChess, clearPremoves])
 
   const getDests = useCallback(() => {
     return buildDests(createChess(fen))
@@ -211,6 +231,7 @@ export function useChessGame(initialFen) {
 
   return {
     fen,
+    displayFen,
     history,
     lastMove,
     pendingPromotion,

@@ -1,6 +1,7 @@
 import { Sparkles, Loader2, AlertTriangle, ThumbsUp, ShieldAlert } from 'lucide-react'
 import EvalBar from './EvalBar'
 import { describeUciMove } from '../utils/moveTranslation'
+import { getRiskText } from '../utils/evaluation'
 
 const OPTION_LABELS = ['Melhor lance', 'Segunda opção', 'Terceira opção']
 
@@ -12,16 +13,15 @@ function formatCp(cp) {
 
 function formatMate(mate) {
   const moves = Math.abs(mate)
-  if (mate > 0) return `Mate em ${moves}`
-  return `Mate em -${moves}`
+  return `Mate em ${moves} (${mate > 0 ? 'brancas' : 'pretas'})`
 }
 
 function getEvaluationText(evaluation) {
   if (!evaluation) return 'Avaliação indisponível'
   if (evaluation.type === 'mate') {
     const mateIn = evaluation.value
-    if (mateIn > 0) return `Vantagem decisiva — mate em ${mateIn} lances`
-    if (mateIn < 0) return `Desvantagem decisiva — sofre mate em ${Math.abs(mateIn)} lances`
+    if (mateIn > 0) return `Brancas dão mate em ${mateIn}`
+    if (mateIn < 0) return `Pretas dão mate em ${Math.abs(mateIn)}`
     return 'Posição de mate'
   }
   const cp = evaluation.value
@@ -44,38 +44,6 @@ function getAdvantageText(evaluation) {
   if (cp === 0) return 'A posição está completamente equilibrada'
   if (cp > 0) return `As brancas estão melhores (${formatCp(cp)})`
   return `As pretas estão melhores (${formatCp(-cp)})`
-}
-
-function getRiskText(lines, selectedIndex) {
-  if (!lines || lines.length < 2) return 'Análise de risco indisponível'
-  const selected = lines[selectedIndex]
-  const best = lines[0]
-  if (!selected || !best) return 'Análise de risco indisponível'
-  const compareWith = selectedIndex === 0 ? lines[1] : best
-  if (!compareWith) return 'Análise de risco indisponível'
-  const selectedEval = selected.evaluation
-  const compareEval = compareWith.evaluation
-  if (selectedEval.type !== compareEval.type) {
-    return 'Atenção: esta opção leva a uma situação drasticamente diferente da melhor linha'
-  }
-  if (selectedEval.type === 'mate') {
-    const diff = selectedEval.value - compareEval.value
-    if (selectedIndex === 0) {
-      return diff <= -3 ? 'Alerta: a segunda opção atrasa significativamente o mate' : 'Há outras linhas que também levam ao mate'
-    }
-    return diff >= 3 ? 'Esta opção é pior que a melhor linha' : 'Esta opção é próxima da melhor linha'
-  }
-  const diff = selectedEval.value - compareEval.value
-  if (selectedIndex === 0) {
-    if (diff < -150) return 'Alerta: a segunda opção é muito inferior. Jogue o melhor lance com precisão!'
-    if (diff < -70) return 'A segunda opção é consideravelmente pior. Prefira o melhor lance'
-    if (diff < -30) return 'Existem alternativas razoáveis, mas o melhor lance é claramente superior'
-    return 'Há várias opções viáveis nesta posição'
-  }
-  if (diff > 150) return 'Alerta: esta opção é muito inferior à melhor linha'
-  if (diff > 70) return 'Esta opção é consideravelmente pior que a melhor'
-  if (diff > 30) return 'Esta opção é razoável, mas inferior à melhor'
-  return 'Esta opção é quase tão boa quanto a melhor'
 }
 
 function AnalysisPanel({ fen, analysis, loading, error, selected = 0, onSelect, coachExplanation, coachLoading }) {
@@ -114,7 +82,7 @@ function AnalysisPanel({ fen, analysis, loading, error, selected = 0, onSelect, 
   const moveInfo = selectedMove ? describeUciMove(analysisFen, selectedMove) : null
   const evaluationText = selectedEval ? getEvaluationText(selectedEval) : ''
   const advantageText = selectedEval ? getAdvantageText(selectedEval) : ''
-  const riskText = getRiskText(lines, selected)
+  const riskText = getRiskText(lines, selected, analysisFen?.split(' ')[1])
 
   return (
     <div className="bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden">

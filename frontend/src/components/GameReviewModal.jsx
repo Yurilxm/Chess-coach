@@ -170,7 +170,7 @@ function GameReviewModal({
         onExplainMove(
           fen,
           mistake.move_uci,
-          { type: 'cp', value: -(mistake.cp_loss || 100) },
+          mistake.evaluation,
         )
       }
     } else {

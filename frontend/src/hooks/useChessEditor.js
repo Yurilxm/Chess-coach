@@ -80,18 +80,21 @@ export function useChessEditor(initialFen) {
   }, [sync, pushHistory])
 
   const loadFen = useCallback((newFen) => {
-    if (!newFen || newFen === chessRef.current.fen()) return
+    if (!newFen) return false
+    if (newFen === chessRef.current.fen()) return true
     // Valida formato do FEN antes de tentar carregar. Sem isso, o
     // load({skipValidation: true}) aceita QUALQUER string e corrompe o
     // board silenciosamente (ex: 'isso nao e FEN' vira '8/8/.../8 nao - - 0 1').
     const check = validateFen(newFen)
-    if (!check.ok) return
+    if (!check.ok) return false
     pushHistory()
     try {
       chessRef.current.load(newFen, { skipValidation: true })
       sync()
+      return true
     } catch {
       historyRef.current.pop()
+      return false
     }
   }, [sync, pushHistory])
 
