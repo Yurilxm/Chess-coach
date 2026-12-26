@@ -31,17 +31,14 @@
       "id": "ex2",
       "type": "move",
       "fen": "3k4/8/4K3/4P3/8/8/8/8 w - - 0 1",
-      "prompt": "O rei preto teve de ceder para o lado. Aproveite e leve o peão à promoção.",
-      "solution": [
+      "prompt": "O rei preto teve de ceder para o lado. Abra caminho para o peão sem perder a vitória.",
+      "hint": "O seu rei está na frente do peão. Para onde ele sai sem deixar de proteger o caminho?",
+      "success": "O rei continua cuidando do caminho e o peão vai promover. Rf7 é o mais rápido.",
+      "failure": "O rei precisa sair da frente do peão e continuar na 6ª ou 7ª fileira.",
+      "expected": [
         "e6f7",
-        "d8d7",
-        "e5e6",
-        "d7d6",
-        "e6e7"
-      ],
-      "hint": "Controle a casa de promoção com o seu rei.",
-      "success": "O rei protege todo o caminho do peão: ele vai promover.",
-      "failure": "Primeiro tire o rei da frente do peão, do lado oposto ao rei preto."
+        "e6d6"
+      ]
     },
     {
       "id": "ex3",

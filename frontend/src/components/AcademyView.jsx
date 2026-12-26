@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { BookOpen, GraduationCap, CheckCircle2, ArrowLeft, ChevronRight, Swords, Shield, Crown, Target, Flag } from 'lucide-react'
 import { useAcademy } from '../hooks/useAcademy'
 import { useAcademyProgress } from '../hooks/useAcademyProgress'
+import PuzzleThemes from './PuzzleThemes'
+import PuzzleTrainer from './PuzzleTrainer'
 
 const LEVEL_INFO = {
   beginner: {
@@ -38,6 +40,7 @@ function AcademyView({ onOpenLesson }) {
   
   const [activeLevel, setActiveLevel] = useState(null)
   const [activeCategory, setActiveCategory] = useState(null)
+  const [training, setTraining] = useState(null) // { theme, difficulty }
 
   const levelsData = useMemo(() => {
     return ['beginner', 'intermediate', 'advanced'].map(levelKey => {
@@ -74,6 +77,8 @@ function AcademyView({ onOpenLesson }) {
       .filter(l => l.level === activeLevel && l.category === activeCategory)
       .sort((a, b) => (a.order || 99) - (b.order || 99))
   }, [lessons, activeLevel, activeCategory])
+
+  if (training) return <PuzzleTrainer {...training} onBack={() => setTraining(null)} />
 
   // 1. Tela de Categorias
   if (activeLevel && !activeCategory) {
@@ -201,6 +206,8 @@ function AcademyView({ onOpenLesson }) {
           )
         })}
       </div>
+
+      <PuzzleThemes onStart={setTraining} />
     </div>
   )
 }

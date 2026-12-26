@@ -2,10 +2,14 @@ import { useMemo } from 'react'
 
 // Carrega TODAS as licoes de uma vez, no build, via import.meta.glob do Vite.
 // Cada arquivo JSON vira um objeto. Nao tem fetch, nao tem loading.
-const modules = import.meta.glob('../data/academy/*/*.json', { eager: true })
-
-// Carrega o catalogo (metadados leves, tambem no build).
-import catalogo from '../data/academy/index.json'
+const modules = import.meta.glob([
+  '../data/academy/*/*.json',
+  // Substituidos pelo catalogo em data/puzzles, ou nunca usados por uma tela:
+  // ficam no repositorio, mas fora do pacote do app.
+  '!../data/academy/*/puzzles-*.json',
+  '!../data/academy/puzzles/*.json',
+  '!../data/academy/aberturas/catalogo.json',
+], { eager: true })
 
 
 function flattenLessons() {
@@ -53,7 +57,6 @@ export function useAcademy() {
 
   return {
     lessons,
-    catalog: catalogo,
     getLessonById,
     categories,
     levels,
