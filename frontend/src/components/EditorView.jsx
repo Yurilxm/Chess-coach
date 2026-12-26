@@ -20,7 +20,7 @@ function EditorView({ editor, boardWidth = 520, bestMoveUci }) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-3 w-full min-w-0" style={{ maxWidth: boardWidth }}>
       <TurnBadge turn={editor.turn} moveLabel="Modo Editor" />
 
       <ChessBoard
@@ -39,7 +39,7 @@ function EditorView({ editor, boardWidth = 520, bestMoveUci }) {
         Modo Editor — arraste as peças livremente
       </span>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         <SecondaryButton icon={RefreshCw} onClick={() => editor.reset()}>
           Posição inicial
         </SecondaryButton>

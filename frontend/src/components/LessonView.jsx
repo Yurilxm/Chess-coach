@@ -76,7 +76,7 @@ function LessonView({ lesson, onBack }) {
         <button
           onClick={onBack}
           className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all"
-          title="Voltar para a lista"
+          title="Voltar para a lista" aria-label="Voltar para a lista"
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
@@ -125,12 +125,13 @@ function LessonView({ lesson, onBack }) {
                 <button
                   onClick={demoReset}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
-                  title="Reiniciar demonstração"
+                  title="Reiniciar demonstração" aria-label="Reiniciar demonstração"
                 >
                   <SkipBack className="w-4 h-4" />
                 </button>
                 <button
                   onClick={demoPrev}
+                  aria-label="Passo anterior"
                   disabled={demoStep <= 0}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 >
@@ -141,6 +142,7 @@ function LessonView({ lesson, onBack }) {
                 </span>
                 <button
                   onClick={demoNext}
+                  aria-label="Próximo passo"
                   disabled={demoStep >= totalDemoSteps}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 >
@@ -161,7 +163,7 @@ function LessonView({ lesson, onBack }) {
                     setTimeout(tick, 200)
                   }}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"
-                  title="Reproduzir do início"
+                  title="Reproduzir do início" aria-label="Reproduzir do início"
                 >
                   <Play className="w-4 h-4" />
                 </button>

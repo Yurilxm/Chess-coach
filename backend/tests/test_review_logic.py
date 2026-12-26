@@ -93,3 +93,10 @@ def test_repeticao_tripla_e_empate(engine_por_lance):
     resultado = review_game(historico, "w")
     assert resultado["result"] == "Empate"
     assert resultado["result_reason"] == "Repetição tripla"
+
+
+def test_desistencia_e_derrota(engine_por_lance):
+    engine_por_lance({})
+    resultado = review_game(montar_historico(["e4", "e5"]), "w", resigned=True)
+    assert resultado["result"] == "Derrota"
+    assert resultado["result_reason"] == "Desistência"

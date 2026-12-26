@@ -27,6 +27,7 @@ function App() {
   const [mode, setMode] = useState('game')
   const [selectedMoveIndex, setSelectedMoveIndex] = useState(0)
   const [botGameStarted, setBotGameStarted] = useState(false)
+  const [resigned, setResigned] = useState(false)
   const [selectedMatch, setSelectedMatch] = useState(null)
   const [activeLesson, setActiveLesson] = useState(null)
 
@@ -75,6 +76,7 @@ function App() {
     if (mode === 'bot') gameReset()
     gameSetPlayerColor(null)
     setBotGameStarted(false)
+    setResigned(false)
     clearReview()
     matchSavedRef.current = false
     reviewRequestedRef.current = false
@@ -84,19 +86,21 @@ function App() {
   function handleStartBotGame() {
     if (!game.playerColor) return
     setBotGameStarted(true)
+    setResigned(false)
     matchSavedRef.current = false
     reviewRequestedRef.current = false
     clearReview()
     // Se o jogador e das pretas, o efeito abaixo ja pede o primeiro lance.
   }
 
+  const isGameFinished = game.isGameOver || resigned
   const botThinking = bot.thinking
   const botError = bot.error
   const botRequestMove = bot.requestMove
   const gameAttemptMove = game.attemptMove
   const gameExecuteNextPremove = game.executeNextPremove
   useEffect(() => {
-    if (mode !== 'bot' || !botGameStarted || game.isGameOver || !game.playerColor) return
+    if (mode !== 'bot' || !botGameStarted || isGameFinished || !game.playerColor) return
     const botColor = game.playerColor === 'w' ? 'b' : 'w'
     if (game.turn !== botColor || botThinking || botError) return
 
@@ -110,14 +114,14 @@ function App() {
       })
     }, 400)
     return () => clearTimeout(timer)
-  }, [game.fen, game.turn, game.isGameOver, game.playerColor, mode, botGameStarted, botThinking, botError, botRequestMove, gameAttemptMove, gameExecuteNextPremove])
+  }, [game.fen, game.turn, isGameFinished, game.playerColor, mode, botGameStarted, botThinking, botError, botRequestMove, gameAttemptMove, gameExecuteNextPremove])
 
   useEffect(() => {
-    if (mode !== 'bot' || !botGameStarted || !game.isGameOver) return
+    if (mode !== 'bot' || !botGameStarted || !isGameFinished) return
     if (reviewRequestedRef.current || historyRef.current.length === 0) return
     reviewRequestedRef.current = true
-    requestReview(historyRef.current, game.playerColor)
-  }, [game.isGameOver, game.playerColor, mode, botGameStarted, review, reviewLoading, requestReview])
+    requestReview(historyRef.current, game.playerColor, resigned)
+  }, [isGameFinished, resigned, game.playerColor, mode, botGameStarted, requestReview])
 
   useEffect(() => {
     if (mode !== 'bot' || !botGameStarted || !review || reviewLoading) return
@@ -137,8 +141,18 @@ function App() {
   function handleImportFen(fen) { return mode === 'editor' ? editor.loadFen(fen) : game.loadFen(fen) }
   function handleBotReset() {
     bot.cancel()
-    game.reset(); game.setPlayerColor(null); setBotGameStarted(false); clearReview();
+    game.reset(); game.setPlayerColor(null); setBotGameStarted(false); setResigned(false); clearReview();
     matchSavedRef.current = false; reviewRequestedRef.current = false;
+  }
+  function handleResign() {
+    bot.cancel()
+    game.clearPremoves()
+    setResigned(true)
+  }
+  // Volta ate a vez do jogador: 1 meio-lance se o bot ainda pensa, 2 se ja respondeu
+  function handleTakeBack() {
+    bot.cancel()
+    game.undo(game.turn === game.playerColor ? 2 : 1)
   }
   function handleOpenMatch(match) { setReplayIndex(null); setReplayFen(null); setSelectedMatch(match); }
   function handleCloseMatch() { setSelectedMatch(null); setReplayIndex(null); setReplayFen(null); }
@@ -180,7 +194,7 @@ function App() {
 
       <Header mode={mode} onModeChange={setMode} />
 
-      <main className="relative z-10 flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full">
+      <main className="relative z-10 flex-1 p-2 sm:p-4 md:p-8 max-w-7xl mx-auto w-full">
         {isAcademyMode || isHistoryMode ? (
           <div className="w-full">
             {isAcademyMode ? (
@@ -202,18 +216,18 @@ function App() {
             )}
           </div>
         ) : (
-          <div className="relative w-full rounded-[32px] bg-white/[0.035] backdrop-blur-2xl ring-1 ring-white/10 shadow-2xl shadow-black/30 p-5 md:p-8">
+          <div className="relative w-full rounded-[32px] bg-white/[0.035] backdrop-blur-2xl ring-1 ring-white/10 shadow-2xl shadow-black/30 p-3 sm:p-5 md:p-8">
             <div className="flex gap-6 justify-center items-start flex-wrap lg:flex-nowrap">
-              <div className="flex gap-3 items-stretch">
+              <div className="flex gap-3 items-stretch justify-center w-full lg:w-auto lg:flex-1 min-w-0">
                 <EvalBar evaluation={analysis?.evaluation} orientation="vertical" />
                 {isEditorMode ? (
                   <EditorView editor={editor} boardWidth={520} bestMoveUci={selectedBestMove} />
                 ) : (
-                  <GameView game={game} boardWidth={520} bestMoveUci={selectedBestMove} isBotMode={isBotMode} onBotReset={handleBotReset} />
+                  <GameView game={game} boardWidth={520} bestMoveUci={selectedBestMove} isBotMode={isBotMode} onBotReset={handleBotReset} botGameStarted={botGameStarted} resigned={resigned} onResign={handleResign} onTakeBack={handleTakeBack} />
                 )}
               </div>
 
-              <div className="flex flex-col gap-4 w-full max-w-[380px]">
+              <div className={`flex flex-col gap-4 w-full max-w-[520px] ${isBotMode && !botGameStarted ? 'order-first lg:order-none' : ''} lg:w-[380px] lg:flex-shrink-0`}>
                 {isBotMode && !botGameStarted && (
                   <>
                     <div className="bg-slate-900/60 backdrop-blur-sm rounded-2xl border border-white/10 p-4">
@@ -253,7 +267,7 @@ function App() {
                 {isBotMode && reviewError && (
                   <div role="alert" className="bg-rose-500/10 rounded-xl border border-rose-500/20 p-3 flex items-center justify-between gap-3">
                     <span className="text-xs text-rose-300">{reviewError}</span>
-                    <button onClick={() => requestReview(game.history, game.playerColor)} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white flex-shrink-0">Tentar de novo</button>
+                    <button onClick={() => requestReview(game.history, game.playerColor, resigned)} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white flex-shrink-0">Tentar de novo</button>
                   </div>
                 )}
                 <button onClick={handleAnalyze} disabled={!activeFen || loading} className="w-full px-6 py-4 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold rounded-2xl transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 hover:-translate-y-0.5 text-base flex items-center justify-center gap-3">

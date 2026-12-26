@@ -14,7 +14,7 @@ import './ChessBoard.css'
 function ChessBoard({
   fen,
   orientation = 'white',
-  boardWidth = 520,
+  boardWidth = 520, // largura MAXIMA; em telas menores o tabuleiro encolhe
   turnColor,
   check = false,
   lastMove,
@@ -117,13 +117,21 @@ function ChessBoard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fen, orientation, turnColor, check, lastMove, freeMove, movableColor, dests, showDests, autoShapes])
 
+  // O Chessground guarda em cache a posicao do tabuleiro e so a renova em
+  // scroll/resize. Se algo acima aparece (ex: selo da abertura) o tabuleiro
+  // desce e os cliques cairiam na casa errada.
+  const refreshBounds = () => apiRef.current?.state.dom.bounds.clear()
+
   return (
     <div
-      className={`relative rounded-[18px] p-[2px] bg-gradient-to-br from-white/[0.08] via-white/[0.02] to-transparent shadow-2xl shadow-black/50 ring-1 ring-white/10 ${className}`}
+      onMouseDownCapture={refreshBounds}
+      onTouchStartCapture={refreshBounds}
+      style={{ maxWidth: boardWidth }}
+      className={`relative w-full rounded-[18px] p-[2px] bg-gradient-to-br from-white/[0.08] via-white/[0.02] to-transparent shadow-2xl shadow-black/50 ring-1 ring-white/10 ${className}`}
     >
       <div
         ref={boardRef}
-        style={{ width: boardWidth, height: boardWidth }}
+        style={{ width: '100%', aspectRatio: '1 / 1' }}
         className={`rounded-[16px] overflow-hidden `}
       />
     </div>

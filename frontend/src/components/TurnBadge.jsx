@@ -3,7 +3,7 @@ function TurnBadge({ turn, moveLabel, gameOver = false, gameOverReason = null, b
 
   return (
     <div
-      className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl border backdrop-blur-sm shadow-lg transition-colors duration-300 ${
+      className={`flex items-center gap-3 px-3 sm:px-5 py-2.5 rounded-2xl border backdrop-blur-sm shadow-lg transition-colors duration-300 ${
         isWhite
           ? 'bg-gradient-to-r from-white/10 to-white/5 border-white/20 shadow-white/5'
           : 'bg-gradient-to-r from-slate-700/40 to-slate-800/30 border-white/10 shadow-black/30'
@@ -59,6 +59,8 @@ function getGameOverText(reason, turn) {
   switch (reason) {
     case 'checkmate':
       return `Xeque-mate! ${winner} vencem`
+    case 'resigned':
+      return 'Você desistiu da partida'
     case 'stalemate':
       return 'Empate por afogamento (stalemate)'
     case 'threefold':

@@ -8,7 +8,7 @@ router = APIRouter()
 
 @router.post("/review", response_model=ReviewResponse)
 def review(request: ReviewRequest):
-    result = review_game(request.history, request.player_color)
+    result = review_game(request.history, request.player_color, resigned=request.resigned)
     if result is None:
         return {
             "result": "Erro", "result_reason": "",

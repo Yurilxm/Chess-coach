@@ -23,3 +23,4 @@ class CoachRequest(BaseModel):
 class ReviewRequest(BaseModel):
     history: list
     player_color: str = 'w'
+    resigned: bool = False  # o jogador desistiu

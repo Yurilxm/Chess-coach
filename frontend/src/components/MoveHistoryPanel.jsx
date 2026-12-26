@@ -1,3 +1,5 @@
+import { sanToPt } from '../utils/moveInput'
+
 function MoveHistoryPanel({ history }) {
   if (!history || history.length === 0) return null
   const rows = Math.ceil(history.length / 2)
@@ -19,8 +21,8 @@ function MoveHistoryPanel({ history }) {
             return (
               <tr key={i} className="border-b border-white/5 last:border-0 hover:bg-white/[0.03] transition-colors">
                 <td className="py-1.5 text-slate-500 text-xs">{i + 1}</td>
-                <td className="py-1.5 font-semibold">{white?.san ?? ''}</td>
-                <td className="py-1.5">{black?.san ?? ''}</td>
+                <td className="py-1.5 font-semibold">{sanToPt(white?.san)}</td>
+                <td className="py-1.5">{sanToPt(black?.san)}</td>
               </tr>
             )
           })}

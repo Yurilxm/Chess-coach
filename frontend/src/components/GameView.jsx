@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import ChessBoard from './ChessBoard'
 import MoveHistoryPanel from './MoveHistoryPanel'
 import PromotionModal from './PromotionModal'
@@ -6,12 +6,29 @@ import SecondaryButton from './SecondaryButton'
 import TurnBadge from './TurnBadge'
 import CapturedPieces from './CapturedPieces'
 import OpeningBadge from './OpeningBadge'
+import MoveInput from './MoveInput'
+import { playSound, soundForMove } from '../utils/sounds'
+import { describeMoveObject } from '../utils/moveTranslation'
 import { getCapturedPieces } from '../utils/chessHelpers'
 import { detectOpening } from '../utils/openings'
-import { RefreshCw, Undo2, RotateCcw, Zap } from 'lucide-react'
+import { RefreshCw, Undo2, RotateCcw, Zap, Flag } from 'lucide-react'
 
-function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBotReset }) {
-  const [orientation, setOrientation] = useState('white')
+function GameView({
+  game, boardWidth = 520, bestMoveUci, isBotMode = false, onBotReset,
+  botGameStarted = false, resigned = false, onResign, onTakeBack,
+}) {
+  const [flipped, setFlipped] = useState(false)
+  const [confirmResign, setConfirmResign] = useState(false)
+  const isOver = game.isGameOver || resigned
+  const lastMove = game.history.at(-1)
+
+  // Som apenas quando um lance NOVO entra (nao ao desfazer ou recomecar)
+  const historyLength = game.history.length
+  const previousLength = useRef(historyLength)
+  useEffect(() => {
+    if (historyLength > previousLength.current) playSound(game.isGameOver ? 'end' : soundForMove(lastMove))
+    previousLength.current = historyLength
+  }, [historyLength, lastMove, game.isGameOver])
 
   const autoShapes = useMemo(() => (
     bestMoveUci && bestMoveUci.length >= 4
@@ -28,7 +45,7 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
 
   // É "tempo de pré-jogada" quando estamos no modo Bot, o jogo não acabou
   // e não é a vez do jogador (ou seja, é a vez do bot pensar/jogar).
-  const isPremoveTime = isBotMode && !game.isGameOver && game.turn !== game.playerColor
+  const isPremoveTime = isBotMode && botGameStarted && !isOver && game.turn !== game.playerColor
 
   function handleAfterMove(orig, dest) {
     if (isPremoveTime) {
@@ -42,7 +59,7 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
   }
 
   function handleFlip() {
-    setOrientation((o) => (o === 'white' ? 'black' : 'white'))
+    setFlipped((value) => !value)
   }
 
   const moveLabel = game.moveCount > 0 ? `Lance ${game.moveCount}` : 'Início da partida'
@@ -50,26 +67,26 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
   const blackCaptured = captured.byBlack
   const hasCapturedPieces = whiteCaptured.length > 0 || blackCaptured.length > 0
 
-  const boardOrientation = isBotMode 
-    ? (game.playerColor === 'b' ? 'black' : 'white')
-    : orientation
+  const blackAtBottom = (isBotMode && game.playerColor === 'b') !== flipped
+  const boardOrientation = blackAtBottom ? 'black' : 'white'
 
   // No modo Bot, SEMPRE permite mexer as peças do jogador (para premove)
   // No modo normal, só na sua vez
-  const movableColor = isBotMode
+  const boardLocked = isOver || (isBotMode && !botGameStarted)
+  const movableColor = boardLocked ? undefined : isBotMode
     ? (game.playerColor === 'w' ? 'white' : 'black')
-    : (game.isGameOver ? undefined : (game.turn === 'w' ? 'white' : 'black'))
+    : (game.turn === 'w' ? 'white' : 'black')
 
   // No modo Bot, SEMPRE mostra destinos das peças do jogador (para premove)
   const showDests = isBotMode 
-    ? !game.isGameOver
+    ? !isOver
     : true
 
   // Durante o tempo de pré-jogada, os destinos vêm de getPremoveDests()
   // (padrão de movimento de cada peça, ignorando de quem é a vez "real" —
   // é isso que corrige o peão "andando pro lado"). Fora desse tempo, usamos
   // os destinos normais de regras de xadrez (getDests).
-  const dests = game.isGameOver
+  const dests = boardLocked
     ? new Map()
     : isPremoveTime
       ? game.getPremoveDests()
@@ -122,12 +139,13 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
   const premoveCount = game.premoveQueue?.length || 0
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-3 w-full min-w-0" style={{ maxWidth: boardWidth }}>
+      <p className="sr-only" aria-live="polite">{lastMove ? `${lastMove.color === 'w' ? 'Brancas' : 'Pretas'}: ${describeMoveObject(lastMove)}` : ''}</p>
       <TurnBadge 
         turn={game.turn} 
         moveLabel={moveLabel} 
-        gameOver={game.isGameOver} 
-        gameOverReason={game.gameOverReason}
+        gameOver={isOver} 
+        gameOverReason={resigned ? 'resigned' : game.gameOverReason}
         botLabel={botLabel}
       />
       
@@ -144,9 +162,8 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
       )}
 
       <div 
-        className="relative" 
+        className="relative w-full" 
         style={{ 
-          width: boardWidth, 
           marginTop: hasCapturedPieces ? '22px' : '0',
           marginBottom: hasCapturedPieces ? '6px' : '0',
         }}
@@ -176,7 +193,7 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
       </div>
 
       {!isBotMode && (
-        <div className={`flex gap-2 ${hasCapturedPieces ? 'mt-5' : ''}`}>
+        <div className={`flex flex-wrap justify-center gap-2 ${hasCapturedPieces ? 'mt-5' : ''}`}>
           <SecondaryButton icon={RefreshCw} onClick={handleReset}>
             Nova partida
           </SecondaryButton>
@@ -189,6 +206,28 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
         </div>
       )}
 
+      {isBotMode && botGameStarted && (
+        <div className={`flex flex-wrap justify-center gap-2 ${hasCapturedPieces ? 'mt-5' : ''}`}>
+          <SecondaryButton
+            icon={Undo2}
+            onClick={onTakeBack}
+            disabled={isOver || !game.history.some((m) => m.color === game.playerColor)}
+          >
+            Voltar lance
+          </SecondaryButton>
+          <SecondaryButton icon={RotateCcw} onClick={handleFlip}>Girar</SecondaryButton>
+          <SecondaryButton
+            icon={Flag}
+            tone="warning"
+            disabled={isOver || game.history.length < 2}
+            onClick={() => { if (confirmResign) onResign(); setConfirmResign(!confirmResign) }}
+            onBlur={() => setConfirmResign(false)}
+          >
+            {confirmResign ? 'Confirmar desistência?' : 'Desistir'}
+          </SecondaryButton>
+        </div>
+      )}
+
       {isBotMode && premoveCount > 0 && (
         <div className="flex gap-2">
           <SecondaryButton icon={Undo2} onClick={() => game.removeLastPremove()}>
@@ -197,7 +236,15 @@ function GameView({ game, boardWidth = 520, bestMoveUci, isBotMode = false, onBo
         </div>
       )}
 
-      <div className={`w-full ${hasCapturedPieces ? 'mt-5' : ''}`}>
+      {!boardLocked && (
+        <MoveInput
+          fen={game.fen}
+          onMove={(from, to) => game.attemptMove(from, to)}
+          disabled={isPremoveTime}
+        />
+      )}
+
+      <div className="w-full">
         <MoveHistoryPanel history={game.history} />
       </div>
 

@@ -175,7 +175,7 @@ def test_review_basico(client, monkeypatch, partida_pastor):
         "all_moves": [],
         "summary": "Resumo fake.",
     }
-    monkeypatch.setattr("api.review.review_game", lambda h, c: fake)
+    monkeypatch.setattr("api.review.review_game", lambda h, c, **kw: fake)
 
     r = client.post("/review", json={"history": partida_pastor, "player_color": "w"})
 
@@ -186,7 +186,7 @@ def test_review_basico(client, monkeypatch, partida_pastor):
 
 
 def test_review_service_retorna_none(client, monkeypatch):
-    monkeypatch.setattr("api.review.review_game", lambda h, c: None)
+    monkeypatch.setattr("api.review.review_game", lambda h, c, **kw: None)
 
     r = client.post("/review", json={"history": [{"a": 1}], "player_color": "w"})
     assert r.status_code == 200

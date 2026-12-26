@@ -7,7 +7,7 @@ export function useGameReview() {
   const [reviewError, setReviewError] = useState(null)
   const controllerRef = useRef(null)
 
-  const requestReview = useCallback(async (history, playerColor) => {
+  const requestReview = useCallback(async (history, playerColor, resigned = false) => {
     if (!history || history.length === 0) return
 
     controllerRef.current?.abort()
@@ -22,7 +22,7 @@ export function useGameReview() {
       const response = await fetch(ENDPOINTS.review, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history, player_color: playerColor }),
+        body: JSON.stringify({ history, player_color: playerColor, resigned }),
         signal: controller.signal,
       })
       if (!response.ok) throw new Error('Falha na revisão')

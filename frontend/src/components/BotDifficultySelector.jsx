@@ -41,6 +41,7 @@ function BotDifficultySelector({ difficulty, onChange, disabled = false }) {
       <div className="flex items-center gap-2">
         <button
           onClick={handlePrev}
+          aria-label="Diminuir dificuldade"
           disabled={disabled || difficulty <= minLevel}
           className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
         >
@@ -54,6 +55,8 @@ function BotDifficultySelector({ difficulty, onChange, disabled = false }) {
           />
           <input
             type="range"
+            aria-label="Dificuldade do bot"
+            aria-valuetext={`${currentLevel.name}, ${difficulty}`}
             min={minLevel}
             max={maxLevel}
             step={200}
@@ -66,6 +69,7 @@ function BotDifficultySelector({ difficulty, onChange, disabled = false }) {
 
         <button
           onClick={handleNext}
+          aria-label="Aumentar dificuldade"
           disabled={disabled || difficulty >= maxLevel}
           className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
         >

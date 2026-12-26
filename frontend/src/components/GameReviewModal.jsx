@@ -200,7 +200,7 @@ function GameReviewModal({
               Análise da Partida
             </span>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-all">
+          <button onClick={onClose} aria-label="Fechar análise" className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-all">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -235,14 +235,14 @@ function GameReviewModal({
             {allMoves.length > 0 && (
               <div className="flex items-center justify-center gap-2 bg-slate-800/40 rounded-xl p-2 border border-white/5">
                 <button
-                  onClick={() => handleReplayClick(0)}
+                  onClick={() => handleReplayClick(0)} aria-label="Primeiro lance"
                   disabled={currentIndex <= 0}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   <SkipBack className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={() => handleReplayClick(currentIndex - 1)}
+                  onClick={() => handleReplayClick(currentIndex - 1)} aria-label="Lance anterior"
                   disabled={currentIndex <= 0}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 >
@@ -252,14 +252,14 @@ function GameReviewModal({
                   Lance {currentIndex + 1}/{allMoves.length}
                 </span>
                 <button
-                  onClick={() => handleReplayClick(currentIndex + 1)}
+                  onClick={() => handleReplayClick(currentIndex + 1)} aria-label="Próximo lance"
                   disabled={currentIndex >= allMoves.length - 1}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={() => handleReplayClick(allMoves.length - 1)}
+                  onClick={() => handleReplayClick(allMoves.length - 1)} aria-label="Último lance"
                   disabled={currentIndex >= allMoves.length - 1}
                   className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 >

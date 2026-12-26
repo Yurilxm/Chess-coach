@@ -173,7 +173,7 @@ function MatchHistoryView({ matches, onOpenMatch, onDeleteMatch, onClearAll }) {
               tabIndex={0}
               className={`relative rounded-2xl border backdrop-blur-sm transition-all hover:scale-[1.01] cursor-pointer ${bgClass}`}
             >
-              <div className="w-full text-left px-4 py-3.5 flex items-center gap-4">
+              <div className="w-full text-left px-3 sm:px-4 py-3.5 flex items-center gap-3 sm:gap-4">
                 <div className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${bgClass}`}>
                   <Icon className={`w-5 h-5 ${iconColor}`} />
                 </div>
@@ -185,20 +185,20 @@ function MatchHistoryView({ matches, onOpenMatch, onDeleteMatch, onClearAll }) {
                       <span className="text-xs text-slate-500 truncate">— {review.result_reason}</span>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {formatDate(m.savedAt)}
                     </span>
-                    <span className="text-slate-600">·</span>
+                    <span className="hidden sm:inline text-slate-600">·</span>
                     <span>{cor}</span>
                     {m.difficulty != null && (
                       <>
-                        <span className="text-slate-600">·</span>
+                        <span className="hidden sm:inline text-slate-600">·</span>
                         <span>Rating {m.difficulty}</span>
                       </>
                     )}
-                    <span className="text-slate-600">·</span>
+                    <span className="hidden sm:inline text-slate-600">·</span>
                     <span>{totalMoves} lances</span>
                   </div>
                 </div>
@@ -213,7 +213,7 @@ function MatchHistoryView({ matches, onOpenMatch, onDeleteMatch, onClearAll }) {
                 </div>
 
                 {/* Separador visual: lixeira fica longe do chevron. */}
-                <div className="flex-shrink-0 flex items-center gap-3 pl-4 ml-2 border-l border-white/10">
+                <div className="flex-shrink-0 flex items-center gap-1 sm:gap-3 pl-2 sm:pl-4 sm:ml-2 border-l border-white/10">
                   <button
                     onClick={(e) => {
                       e.stopPropagation()

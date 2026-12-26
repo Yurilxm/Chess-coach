@@ -81,7 +81,7 @@ function AcademyView({ onOpenLesson }) {
     return (
       <div className="w-full max-w-4xl mx-auto flex flex-col gap-5">
         <div className="flex items-center gap-3 mb-2">
-          <button onClick={() => setActiveLevel(null)} className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
+          <button onClick={() => setActiveLevel(null)} aria-label="Voltar aos níveis" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
@@ -122,7 +122,7 @@ function AcademyView({ onOpenLesson }) {
     return (
       <div className="w-full max-w-3xl mx-auto flex flex-col gap-5">
         <div className="flex items-center gap-3 mb-2">
-          <button onClick={() => setActiveCategory(null)} className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
+          <button onClick={() => setActiveCategory(null)} aria-label="Voltar às categorias" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>

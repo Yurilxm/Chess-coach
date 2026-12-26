@@ -191,14 +191,18 @@ export function useChessGame(initialFen) {
 
   const cancelPromotion = useCallback(() => setPendingPromotion(null), [])
 
-  const undo = useCallback(() => {
-    const undone = chessRef.current.undo()
+  const undo = useCallback((count = 1) => {
+    let undone = null
+    for (let i = 0; i < count; i++) undone = chessRef.current.undo() || undone
     if (undone) {
-      setLastMove(null)
+      const last = chessRef.current.history({ verbose: true }).at(-1)
+      setLastMove(last ? [last.from, last.to] : null)
+      setPendingPromotion(null)
+      clearPremoves()
       refreshFromChess()
     }
     return undone
-  }, [refreshFromChess])
+  }, [refreshFromChess, clearPremoves])
 
   const reset = useCallback((fenToLoad) => {
     chessRef.current = createChess(fenToLoad || START_FEN)

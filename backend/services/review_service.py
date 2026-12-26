@@ -59,7 +59,7 @@ def _result_from_board(board, player_color):
     return "Partida finalizada", ""
 
 
-def review_game(history: list, player_color: str = 'w'):
+def review_game(history: list, player_color: str = 'w', resigned: bool = False):
     """Analisa partida completa com engine persistente e profundidade reduzida."""
     try:
         if not history or len(history) < 2:
@@ -142,7 +142,10 @@ def review_game(history: list, player_color: str = 'w'):
             })
             before = after
 
-        result, result_reason = _result_from_board(temp_board, player_color)
+        if resigned:
+            result, result_reason = "Derrota", "Desistência"
+        else:
+            result, result_reason = _result_from_board(temp_board, player_color)
 
         # Estatísticas
         player_analysis = [m for m in all_moves_analysis if m.get('is_player_move')]

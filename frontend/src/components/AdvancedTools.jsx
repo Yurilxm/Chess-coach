@@ -29,6 +29,7 @@ function AdvancedTools({ fen, onImportFen, canImport = true }) {
     <div className="bg-gradient-to-b from-white/[0.05] to-white/[0.02] backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden shadow-sm shadow-black/20">
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="w-full px-5 py-4 flex items-center justify-between text-sm font-medium text-slate-300 hover:text-white transition-colors group"
       >
         <span className="flex items-center gap-2.5">
@@ -51,6 +52,7 @@ function AdvancedTools({ fen, onImportFen, canImport = true }) {
                 </code>
                 <button
                   onClick={copyFen}
+                  aria-label="Copiar FEN"
                   className="px-3 py-2 bg-slate-950/60 hover:bg-white/10 ring-1 ring-white/5 hover:ring-white/15 rounded-xl transition-all duration-200 flex-shrink-0"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-slate-500" />}
