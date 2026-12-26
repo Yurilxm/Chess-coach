@@ -1,102 +1,57 @@
-"""
-Testes para chess_logic/openings.py.
+"""Livro de aberturas do bot (chess_logic/openings.py)."""
 
-A deteccao de abertura para display vive no frontend
-(frontend/src/utils/openings.js). Este modulo backend so cuida de
-escolher a linha que o BOT vai jogar.
-"""
+import chess
+import pytest
 
-from chess_logic.openings import (
-    get_opening_line,
-    get_opening_moves,
-    OPENING_LINES,
-    OPENING_LEVELS,
-)
+from chess_logic.openings import OPENING_LINES, get_opening_moves
+from config.settings import DIFFICULTY_LEVELS
+
+START = chess.STARTING_FEN
 
 
-def test_get_opening_line_retorna_linha_valida():
-    line = get_opening_line(1000)
-    assert line is not None
-    assert "moves" in line
-    assert "name" in line
-    assert len(line["moves"]) >= 4
+def as_history(ucis):
+    return [{"from": u[:2], "to": u[2:4], "promotion": u[4:]} for u in ucis]
 
 
-def test_get_opening_line_nivel_200_apenas_aberturas_basicas():
-    line = get_opening_line(200)
-    assert line is not None
-    assert line["name"] in ("Abertura Italiana", "Sistema Londres")
+def replies(level, played):
+    return {get_opening_moves("x", level, as_history(played)) for _ in range(300)}
 
 
-def test_get_opening_line_nivel_alto_permite_mais_aberturas():
-    nomes_vistos = set()
-    for _ in range(50):
-        line = get_opening_line(1400)
-        assert line is not None
-        nomes_vistos.add(line["name"])
-    assert len(nomes_vistos) > 3
+@pytest.mark.parametrize("line", OPENING_LINES, ids=lambda line: line["name"])
+def test_linhas_sao_legais(line):
+    board = chess.Board()
+    for uci in line["moves"]:
+        board.push_uci(uci)
+    assert line["level"] in DIFFICULTY_LEVELS
+    assert line["weight"] > 0
 
 
-def test_get_opening_line_nivel_desconhecido_nao_quebra():
-    line = get_opening_line(9999)
-    assert line is not None
+def test_bot_varia_o_primeiro_lance():
+    primeiros = {get_opening_moves(START, 5, []) for _ in range(300)}
+    assert {"e2e4", "d2d4", "c2c4"} <= primeiros
 
 
-def test_openings_lines_tem_estrutura_correta():
-    for key, line in OPENING_LINES.items():
-        assert "name" in line, f"{key} sem name"
-        assert "moves" in line, f"{key} sem moves"
-        assert "weight" in line, f"{key} sem weight"
-        assert isinstance(line["moves"], list)
-        assert len(line["moves"]) >= 2
+def test_bot_varia_a_resposta():
+    """Regressao: respondia sempre c5 a 1.e4 e sempre d5 a 1.d4."""
+    assert {"e7e5", "c7c5", "e7e6", "c7c6"} <= replies(5, ["e2e4"])
+    assert {"d7d5", "g8f6"} <= replies(5, ["d2d4"])
 
 
-def test_opening_levels_apontam_para_linhas_existentes():
-    for nivel, chaves in OPENING_LEVELS.items():
-        for chave in chaves:
-            assert chave in OPENING_LINES, f"Nivel {nivel} aponta para {chave} inexistente"
+def test_nivel_baixo_so_usa_linhas_do_seu_nivel():
+    assert "c7c5" not in replies(1, ["e2e4"])
 
 
-# ------------------------------------------------------------
-# get_opening_moves (sem estado global)
-# ------------------------------------------------------------
-
-def test_get_opening_moves_historico_vazio_retorna_primeiro_lance():
-    move = get_opening_moves(
-        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-        1000,
-        history=[],
-    )
-    assert move is not None
-    assert len(move) >= 4
+def test_livro_termina_no_limite_do_nivel():
+    linha = OPENING_LINES[0]["moves"]
+    limite = DIFFICULTY_LEVELS[1]["book"]
+    assert get_opening_moves("x", 1, as_history(linha[:limite])) is None
+    assert get_opening_moves("x", 8, as_history(linha[:limite])) is not None
 
 
-def test_get_opening_moves_historico_none_retorna_primeiro_lance():
-    move = get_opening_moves(
-        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-        1000,
-        history=None,
-    )
-    assert move is not None
+def test_fora_do_livro_retorna_none():
+    assert get_opening_moves("x", 5, as_history(["a2a3", "a7a6"])) is None
 
 
-def test_get_opening_moves_historico_incompativel_retorna_none():
-    hist = [
-        {"from": "a2", "to": "a3", "promotion": ""},
-        {"from": "a7", "to": "a6", "promotion": ""},
-    ]
-    move = get_opening_moves("qualquerfen", 1000, history=hist)
-    assert move is None
-
-
-def test_get_opening_moves_sem_estado_global_entre_chamadas():
-    """Duas chamadas com historicos diferentes nao devem interferir."""
-    hist1 = []
-    hist2 = [
-        {"from": "e2", "to": "e4", "promotion": ""},
-    ]
-    r1 = get_opening_moves("fen1", 1000, history=hist1)
-    r2 = get_opening_moves("fen2", 1000, history=hist2)
-    # Chamar r1 nao deve mudar o resultado de r2
-    r2_repetido = get_opening_moves("fen2", 1000, history=hist2)
-    assert r2 == r2_repetido
+def test_fen_importado_sem_historico_nao_usa_livro():
+    assert get_opening_moves("4k3/8/8/8/8/8/8/4K2R w K - 0 1", 5, []) is None
+    assert get_opening_moves(START, 5, None) is not None

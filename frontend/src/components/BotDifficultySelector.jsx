@@ -4,7 +4,7 @@ import { DIFFICULTY_LEVELS } from '../hooks/useBotPlayer'
 const LEVELS = Object.keys(DIFFICULTY_LEVELS).map(Number).sort((a, b) => a - b)
 
 function BotDifficultySelector({ difficulty, onChange, disabled = false }) {
-  const currentLevel = DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS[1000]
+  const currentLevel = DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS[LEVELS[0]]
   
   const currentIndex = LEVELS.indexOf(difficulty)
   const minLevel = LEVELS[0]
@@ -30,11 +30,11 @@ function BotDifficultySelector({ difficulty, onChange, disabled = false }) {
         </span>
       </div>
 
-      {/* Nome e rating */}
+      {/* Nome e nivel */}
       <div className="text-center mb-3">
         <p className="text-sm font-semibold text-white">{currentLevel.name}</p>
-        <p className="text-2xl font-bold text-cyan-400">{difficulty}</p>
-        <p className="text-[11px] text-slate-500 mt-0.5">Rating Chess Coach</p>
+        <p className="text-2xl font-bold text-cyan-400">Nível {difficulty}</p>
+        <p className="text-[11px] text-slate-500 mt-0.5">de {maxLevel}</p>
       </div>
 
       {/* Slider + botões */}
@@ -59,7 +59,7 @@ function BotDifficultySelector({ difficulty, onChange, disabled = false }) {
             aria-valuetext={`${currentLevel.name}, ${difficulty}`}
             min={minLevel}
             max={maxLevel}
-            step={200}
+            step={1}
             value={difficulty}
             onChange={(e) => onChange(Number(e.target.value))}
             disabled={disabled}

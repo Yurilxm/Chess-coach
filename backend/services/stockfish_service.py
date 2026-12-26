@@ -1,66 +1,99 @@
-from stockfish import Stockfish, StockfishException
-from config.settings import STOCKFISH_PATH, ANALYSIS_DEPTH, MULTI_PV
-from chess_logic.game_rules import get_position_info
-from chess_logic.repetition import check_repetition_danger
+"""Acesso ao Stockfish: um processo persistente, protegido por lock."""
+
+import asyncio
 import atexit
 import threading
 
+import chess
+import chess.engine
+
+from chess_logic.game_rules import get_position_info
+from chess_logic.repetition import check_repetition_danger
+from config.settings import ANALYSIS_DEPTH, MULTI_PV, STOCKFISH_PATH
+
+# Trava de seguranca: nenhuma chamada fica pensando para sempre.
+MAX_SECONDS = 10
+
 _engine = None
 _engine_lock = threading.Lock()
+_loop = None
 
 
-def _get_or_create_engine(depth=ANALYSIS_DEPTH, multi_pv=MULTI_PV, skill=None):
-    """Retorna uma engine persistente, reconfigurando parametros se necessario."""
+def _call(coroutine, timeout):
+    """Executa no loop da engine.
+
+    O loop roda em uma thread daemon propria: a do SimpleEngine nao e daemon e
+    impediria o servidor de encerrar.
+    """
+    global _loop
+    if _loop is None:
+        _loop = asyncio.new_event_loop()
+        threading.Thread(target=_loop.run_forever, name="stockfish", daemon=True).start()
+    return asyncio.run_coroutine_threadsafe(coroutine, _loop).result(timeout)
+
+
+async def _open_engine():
+    _, engine = await chess.engine.popen_uci(STOCKFISH_PATH)
+    await engine.configure({"Threads": 2, "Hash": 128})
+    return engine
+
+
+def _get_or_create_engine():
     global _engine
-
-    params = {"Threads": 4, "Hash": 512}
-    if multi_pv > 1:
-        params["MultiPV"] = multi_pv
-    if skill is not None and skill > 0:
-        params["Skill Level"] = skill
-
     if _engine is None:
-        _engine = Stockfish(path=STOCKFISH_PATH, depth=depth, parameters=params)
-        _engine.set_turn_perspective(False)
-    else:
-        try:
-            _engine.set_depth(depth)
-            if multi_pv > 1:
-                _engine.update_engine_parameters({"MultiPV": multi_pv})
-            if skill is not None and skill > 0:
-                _engine.update_engine_parameters({"Skill Level": skill})
-        except Exception:
-            pass
-
+        _engine = _call(_open_engine(), timeout=20)
     return _engine
 
 
-def engine_analysis(fen, depth=ANALYSIS_DEPTH, multi_pv=MULTI_PV, skill=None):
-    """Analise atomica sob o lock.
-
-    Serializa o acesso ao processo unico do Stockfish entre threads.
-    Retorna a lista de top moves, ou None se o FEN for invalido.
-    """
-    with _engine_lock:
-        engine = _get_or_create_engine(depth=depth, multi_pv=multi_pv, skill=skill)
-        if not engine.is_fen_valid(fen):
-            return None
-        engine.set_fen_position(fen)
-        return engine.get_top_moves(multi_pv)
-
-
-def _cleanup_engine():
-    """Fecha a engine ao encerrar o processo."""
+def _close_engine():
     global _engine
-    if _engine:
+    engine, _engine = _engine, None
+    if engine is not None:
         try:
-            _engine.send_quit_command()
+            _call(engine.quit(), timeout=2)
         except Exception:
             pass
-        _engine = None
 
 
-atexit.register(_cleanup_engine)
+atexit.register(_close_engine)
+
+
+def _run(board, limit, multi_pv):
+    """Analisa; se o processo tiver morrido, reabre uma vez."""
+    for attempt in range(2):
+        try:
+            engine = _get_or_create_engine()
+            return _call(engine.analyse(board, limit, multipv=multi_pv), timeout=MAX_SECONDS + 10)
+        except (chess.engine.EngineError, TimeoutError):
+            _close_engine()
+            if attempt:
+                raise
+
+
+def engine_analysis(fen, depth=ANALYSIS_DEPTH, multi_pv=MULTI_PV):
+    """Melhores lances, do melhor para o pior, para quem joga.
+
+    Avaliacao sempre do ponto de vista das BRANCAS:
+    [{"Move": uci, "Centipawn": int | None, "Mate": int | None}].
+    Retorna None se o FEN for invalido.
+    """
+    try:
+        board = chess.Board(fen)
+    except ValueError:
+        return None
+    if not board.is_valid():
+        return None
+
+    with _engine_lock:
+        infos = _run(board, chess.engine.Limit(depth=depth, time=MAX_SECONDS), multi_pv)
+
+    moves = []
+    for info in infos:
+        if not info.get("pv"):
+            continue
+        score = info["score"].white()
+        moves.append({"Move": info["pv"][0].uci(), "Centipawn": score.score(), "Mate": score.mate()})
+    return moves
 
 
 def analyze_position(fen: str, depth: int = ANALYSIS_DEPTH, multi_pv: int = MULTI_PV, history_fens: list = None):

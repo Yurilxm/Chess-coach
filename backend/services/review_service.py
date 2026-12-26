@@ -4,7 +4,7 @@ from chess_logic.classifications import classify_move, count_hanging_pieces
 
 # Profundidade da revisao: mais que o minimo para enxergar taticas curtas, mas
 # longe do ANALYSIS_DEPTH da analise pontual (a revisao avalia N+1 posicoes).
-REVIEW_DEPTH = 10
+REVIEW_DEPTH = 14
 
 # Teto (em centipawns) usado para comparar avaliacoes. Mate vale o teto, entao
 # permitir mate conta como erro grave e trocar +30 por +25 nao conta como erro.

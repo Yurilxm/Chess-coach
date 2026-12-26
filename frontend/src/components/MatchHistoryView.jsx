@@ -1,3 +1,4 @@
+import { difficultyLabel } from '../hooks/useBotPlayer'
 import { useState, useMemo, useEffect } from 'react'
 import { Trophy, Skull, Handshake, Trash2, Calendar, Target, ChevronRight, AlertCircle } from 'lucide-react'
 
@@ -195,7 +196,7 @@ function MatchHistoryView({ matches, onOpenMatch, onDeleteMatch, onClearAll }) {
                     {m.difficulty != null && (
                       <>
                         <span className="hidden sm:inline text-slate-600">·</span>
-                        <span>Rating {m.difficulty}</span>
+                        <span>{difficultyLabel(m.difficulty)}</span>
                       </>
                     )}
                     <span className="hidden sm:inline text-slate-600">·</span>

@@ -13,50 +13,23 @@ from services.stockfish_service import analyze_position
 
 
 class FakeStockfishEngine:
-    """Engine fake configuravel, sem processo real."""
+    """Devolve lances fixos por FEN, sem processo real."""
 
-    def __init__(self, top_moves_by_fen=None, valid_fens=None):
-        # dict: fen -> lista de dicts {"Move": str, "Centipawn": int, "Mate": int|None}
+    def __init__(self, top_moves_by_fen=None):
         self.top_moves_by_fen = top_moves_by_fen or {}
-        self.valid_fens = valid_fens if valid_fens is not None else list(self.top_moves_by_fen.keys())
-        self.current_fen = None
         self.set_fen_calls = []
 
-    def set_turn_perspective(self, val):
-        pass
-
-    def is_fen_valid(self, fen):
-        return fen in self.valid_fens
-
-    def set_fen_position(self, fen):
-        self.current_fen = fen
+    def __call__(self, fen, depth=None, multi_pv=3):
         self.set_fen_calls.append(fen)
-
-    def get_top_moves(self, n):
-        movimentos = self.top_moves_by_fen.get(self.current_fen, [])
-        return movimentos[:n]
-
-    def set_depth(self, d):
-        pass
-
-    def update_engine_parameters(self, params):
-        pass
-
-    def send_quit_command(self):
-        pass
+        if fen not in self.top_moves_by_fen:
+            return None
+        return self.top_moves_by_fen[fen][:multi_pv]
 
 
 @pytest.fixture
 def mock_engine(monkeypatch):
-    """
-    Substitui _get_or_create_engine por uma versao que retorna a engine fake.
-    Retorna a funcao que instala a engine.
-    """
     def _install(engine):
-        monkeypatch.setattr(
-            "services.stockfish_service._get_or_create_engine",
-            lambda **kwargs: engine,
-        )
+        monkeypatch.setattr("services.stockfish_service.engine_analysis", engine)
         return engine
     return _install
 

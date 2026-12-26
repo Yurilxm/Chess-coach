@@ -14,43 +14,20 @@ from services.review_service import review_game
 
 
 class FakeStockfishEngine:
-    def __init__(self, default_move="e2e4", default_cp=30, valid_fens=None):
+    """Devolve sempre o mesmo lance e avaliacao."""
+
+    def __init__(self, default_move="e2e4", default_cp=30):
         self.default_move = default_move
         self.default_cp = default_cp
-        self.valid_fens = valid_fens
-        self.current_fen = None
 
-    def set_turn_perspective(self, val):
-        pass
-
-    def is_fen_valid(self, fen):
-        if self.valid_fens is None:
-            return True
-        return fen in self.valid_fens
-
-    def set_fen_position(self, fen):
-        self.current_fen = fen
-
-    def get_top_moves(self, n):
+    def __call__(self, fen, depth=None, multi_pv=1):
         return [{"Move": self.default_move, "Centipawn": self.default_cp, "Mate": None}]
-
-    def set_depth(self, d):
-        pass
-
-    def update_engine_parameters(self, params):
-        pass
-
-    def send_quit_command(self):
-        pass
 
 
 @pytest.fixture
 def mock_engine(monkeypatch):
     def _install(engine):
-        monkeypatch.setattr(
-            "services.stockfish_service._get_or_create_engine",
-            lambda **kwargs: engine,
-        )
+        monkeypatch.setattr("services.review_service.engine_analysis", engine)
         return engine
     return _install
 

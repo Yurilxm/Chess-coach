@@ -1,25 +1,26 @@
 import { useCallback, useRef, useState } from 'react'
 import { ENDPOINTS } from '../utils/apiConfig'
 
+// Os parametros de cada nivel ficam em backend/config/settings.py.
 export const DIFFICULTY_LEVELS = {
-  200:  { name: 'Primeiros passos',  desc: 'Lances aleatórios. Ideal para aprender.' },
-  400:  { name: 'Iniciante',          desc: 'Lances básicos, sem cálculo profundo.' },
-  600:  { name: 'Aprendiz',           desc: 'Captura peças desprotegidas.' },
-  800:  { name: 'Praticante',         desc: 'Controla o centro e desenvolve peças.' },
-  1000: { name: 'Intermediário',      desc: 'Calcula táticas simples e pune erros.' },
-  1200: { name: 'Competidor',         desc: 'Boa visão tática. Aproveita garfos.' },
-  1400: { name: 'Avançado',           desc: 'Sólido estrategicamente.' },
-  1600: { name: 'Especialista',       desc: 'Calcula variantes longas.' },
-  1800: { name: 'Mestre',             desc: 'Explora fraquezas mínimas.' },
-  2000: { name: 'Mestre Elite',       desc: 'Força de clube. Quase sem erros.' },
-  2200: { name: 'Desafiante',         desc: 'Nível de campeonato.' },
-  2400: { name: 'Grão-Mestre',        desc: 'Força de torneio internacional.' },
-  2600: { name: 'Lenda',              desc: 'Nível de elite mundial.' },
-  3000: { name: 'Stockfish Máximo',   desc: 'Força total. Desafio definitivo.' },
+  1: { name: 'Primeiros passos', desc: 'Deixa peças soltas e às vezes não vê o mate. Bom para começar.' },
+  2: { name: 'Iniciante', desc: 'Captura o que está solto, mas erra com frequência.' },
+  3: { name: 'Casual', desc: 'Desenvolve as peças e pune erros grandes.' },
+  4: { name: 'Praticante', desc: 'Vê táticas curtas. Raramente perde uma peça de graça.' },
+  5: { name: 'Clube', desc: 'Joga sólido e aproveita imprecisões.' },
+  6: { name: 'Especialista', desc: 'Calcula bem e erra pouco.' },
+  7: { name: 'Mestre', desc: 'Quase não erra. Muito difícil de vencer.' },
+  8: { name: 'Stockfish', desc: 'Sempre o melhor lance que encontra. Sem concessões.' },
+}
+
+/** Rotulo do nivel. Partidas antigas guardavam um numero de 200 a 3000. */
+export function difficultyLabel(difficulty) {
+  const level = DIFFICULTY_LEVELS[difficulty]
+  return level ? `Nível ${difficulty} · ${level.name}` : `Rating ${difficulty}`
 }
 
 export function useBotPlayer() {
-  const [difficulty, setDifficulty] = useState(1000)
+  const [difficulty, setDifficulty] = useState(3)
   const [thinking, setThinking] = useState(false)
   const [error, setError] = useState(null)
   // Controller do pedido em andamento. null = bot livre.
