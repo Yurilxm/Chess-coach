@@ -91,6 +91,16 @@ Para iniciar sem abrir o navegador:
 .\dev.ps1 -NoBrowser
 ```
 
+### Abrir como aplicativo (Windows)
+
+Depois de instalar as dependências (rodando `dev.ps1` uma vez), crie o ícone na Área de Trabalho e no menu Iniciar:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File desktop\criar-atalho.ps1
+```
+
+O ícone abre o Chess Coach em janela própria, sem terminal, e tudo encerra sozinho cerca de 20 segundos após fechar a janela. Se algo falhar, o motivo fica em `desktop/chess-coach.log`. Não use junto com o `dev.ps1`: os dois ocupam a porta 5173.
+
 ### 5. Iniciar manualmente
 
 **Backend:**

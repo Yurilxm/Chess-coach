@@ -2,6 +2,7 @@
 
 import asyncio
 import atexit
+import subprocess
 import threading
 
 import chess
@@ -33,7 +34,11 @@ def _call(coroutine, timeout):
 
 
 async def _open_engine():
-    _, engine = await chess.engine.popen_uci(STOCKFISH_PATH)
+    _, engine = await chess.engine.popen_uci(
+        STOCKFISH_PATH,
+        # sem isto o Windows abre um terminal preto quando nao ha console
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     await engine.configure({"Threads": 2, "Hash": 128})
     return engine
 
