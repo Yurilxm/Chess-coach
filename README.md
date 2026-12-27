@@ -13,6 +13,7 @@ Treinador pessoal de xadrez com análise do Stockfish, IA (Gemini) e uma Academi
 - **Histórico de partidas** — as 50 partidas mais recentes ficam salvas no navegador
 - **Academia de Xadrez** — trilha de estudo com lições e 6.335 puzzles reais do Lichess em 33 temas, com dicas em 3 níveis, explicação da solução e rating por tema
 - **Revisão de erros** — puzzles errados voltam em 1, 3, 7 e 21 dias; os erros das suas partidas também viram exercícios
+- **Aplicativo no Windows** — um ícone abre tudo em tela cheia, sem terminal
 - **Celular** — tabuleiro responsivo, sons e lance por digitação
 - **Pré-jogadas** — fila de lances planejados enquanto o bot pensa
 
@@ -29,6 +30,25 @@ A revisão classifica cada lance seu em uma das categorias:
 | **Imprecisão** | Perdeu entre 50 e 99 centipawns |
 | **Erro** | Perdeu entre 100 e 199 centipawns |
 | **Blunder** | Perdeu 200 centipawns ou mais |
+
+### Níveis do bot
+
+| Nível | Como joga |
+|-------|-----------|
+| 1 a 3 | Enxerga poucos lances, erra bastante e pode não ver um mate em 1 |
+| 4 a 6 | Erra menos e conhece mais aberturas |
+| 7 | Quase não erra |
+| 8 | Sempre o melhor lance do Stockfish |
+
+Os níveis não equivalem a um rating oficial. O bot varia as aberturas entre as partidas.
+
+### Academia
+
+- **Trilha** com lições em ordem, busca e botão para continuar de onde parou.
+- **Exercícios completos:** o adversário responde e a sequência vai até o fim; qualquer mate vale.
+- **Treino por tema**, com puzzles próximos do seu rating naquele tema.
+- **Treinar meus erros:** na revisão de uma partida, os seus erros viram exercícios.
+- O progresso fica só no seu navegador.
 
 ## Stack
 
@@ -99,7 +119,7 @@ Depois de instalar as dependências (rodando `dev.ps1` uma vez), crie o ícone n
 powershell -ExecutionPolicy Bypass -File desktop\criar-atalho.ps1
 ```
 
-O ícone abre o Chess Coach em janela própria, sem terminal, e tudo encerra sozinho cerca de 20 segundos após fechar a janela. Se algo falhar, o motivo fica em `desktop/chess-coach.log`. Não use junto com o `dev.ps1`: os dois ocupam a porta 5173.
+O ícone abre o Chess Coach em tela cheia, sem terminal (F11 sai da tela cheia, Alt+F4 fecha), e tudo encerra sozinho cerca de 20 segundos após fechar a janela. Se algo falhar, o motivo fica em `desktop/chess-coach.log`. Não use junto com o `dev.ps1`: os dois ocupam a porta 5173.
 
 ### 5. Iniciar manualmente
 
@@ -149,7 +169,7 @@ Aplicação em http://localhost:3000. O `.env` da raiz é opcional.
 
 ## Como usar
 
-1. Abra http://localhost:5173.
+1. Clique no ícone **Chess Coach** ou, com o `dev.ps1`, abra http://localhost:5173.
 2. Escolha um modo:
    - **Jogar** — mova as peças livremente e explore variações.
    - **vs Bot** — escolha sua cor e a dificuldade, jogue contra o Stockfish.
@@ -182,7 +202,7 @@ O frontend inclui o `academyContent.test.js` que varre todos os JSONs da Academi
 
 ### Estrutura dos testes
 
-**Backend** (`backend/tests/`): cobre classificação, regras, stockfish, gemini e contrato da API.
+**Backend** (`backend/tests/`): cobre classificação, regras, stockfish, bot, gemini, limites da API e o aplicativo. Os testes usam uma chave falsa e não gastam a cota do Gemini.
 **Frontend** (`frontend/src/`): cobre utils, hooks e **validação de conteúdo da Academia**.
 
 ## Arquitetura
@@ -198,18 +218,30 @@ O frontend inclui o `academyContent.test.js` que varre todos os JSONs da Academi
 
 - **Academia 100% Offline:** O conteúdo é compilado junto com o app via Vite (`import.meta.glob`). Nenhuma chamada de API é feita na Academia.
 - **Validação Automática de Dados:** Em vez de testar cada lição manualmente, o teste `academyContent.test.js` lê os JSONs e usa o `chess.js` para garantir que o FEN é válido e o lance esperado é legal.
+- **Aplicativo:** `backend/desktop.py` entrega a tela e a API em um só processo. A tela só é montada de novo quando o código muda.
 - **Engine persistente com lock:** O Stockfish roda com `threading.Lock` para não travar o event loop do FastAPI.
+
+## Segurança
+
+- A chave do Gemini fica só no `.env`, que o Git ignora. Ela é usada apenas no backend e nunca vai para o navegador.
+- A API limita o tamanho dos pedidos, a quantidade de chamadas ao coach por minuto e os sites que podem chamá-la.
+- O aplicativo só aceita conexões do próprio computador.
+- A API não tem login: não a exponha na internet sem uma camada de proteção.
 
 ## Estrutura do projeto
 
 ```text
 chess-coach/
 ├── backend/                # API FastAPI + Stockfish + Testes
+│   └── desktop.py          # Aplicativo do Windows
+├── desktop/                # Ícone e script que cria o atalho
+├── scripts/                # Importação dos puzzles do Lichess
 ├── frontend/
 │   ├── src/
 │   │   ├── components/     # UI React (AcademyView, etc)
 │   │   ├── data/academy/   # Lições em JSON
-│   │   ├── hooks/          # useAcademy, useLesson, useChessGame, etc
+│   │   ├── data/puzzles/   # Puzzles do Lichess por tema
+│   │   ├── hooks/          # useAcademy, useChessGame, etc
 │   │   └── utils/          # lessonValidator, chessHelpers, etc
 │   └── ...
 ├── dev.ps1                 # Script de inicialização

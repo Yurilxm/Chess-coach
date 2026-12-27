@@ -26,6 +26,7 @@ FRONTEND = ROOT / "frontend"
 BUILD = FRONTEND / "build"
 LOG = ROOT / "desktop" / "chess-coach.log"
 
+TITLE = "Chess Coach"
 PORT = 5173
 URL = f"http://localhost:{PORT}"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -90,10 +91,13 @@ def create_app(windows, build=BUILD):
     from fastapi import FastAPI
     from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
     from fastapi.staticfiles import StaticFiles
+    from starlette.middleware.trustedhost import TrustedHostMiddleware
 
     from main import app as api
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    # recusa sites que apontem um dominio proprio para este computador
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 
     @app.get("/desktop/health")
     async def health():
@@ -140,7 +144,7 @@ async def serve(sock, windows):
     async def open_when_ready():
         while not server.started:
             await asyncio.sleep(0.05)
-        open_window()
+        await asyncio.to_thread(open_window)
 
     tasks = [asyncio.create_task(close_when_unused()), asyncio.create_task(open_when_ready())]
     await server.serve(sockets=[sock])
@@ -199,14 +203,92 @@ def browser_path(exe):
     return None
 
 
-def open_window():
-    """Janela sem abas nem barra de endereco; sem Chrome/Edge, abre uma aba comum."""
+def app_windows():
+    """Janelas do aplicativo: titulo exato; em uma aba comum viria o nome do navegador."""
+    from ctypes import wintypes
+
+    user32 = ctypes.windll.user32
+    found = []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def visit(handle, _):
+        title = ctypes.create_unicode_buffer(64)
+        kind = ctypes.create_unicode_buffer(64)
+        user32.GetWindowTextW(wintypes.HWND(handle), title, 64)
+        user32.GetClassNameW(wintypes.HWND(handle), kind, 64)
+        if title.value == TITLE and kind.value.startswith("Chrome_Widget") and user32.IsWindowVisible(wintypes.HWND(handle)):
+            found.append(handle)
+        return True
+
+    user32.EnumWindows(visit, 0)
+    return found
+
+
+def is_fullscreen(handle):
+    """Cobre o monitor inteiro, inclusive a barra de tarefas."""
+    from ctypes import wintypes
+
+    class MonitorInfo(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("monitor", wintypes.RECT),
+                    ("work", wintypes.RECT), ("flags", wintypes.DWORD)]
+
+    user32 = ctypes.windll.user32
+    user32.MonitorFromWindow.restype = wintypes.HMONITOR
+    rect, info = wintypes.RECT(), MonitorInfo(size=ctypes.sizeof(MonitorInfo))
+    user32.GetWindowRect(wintypes.HWND(handle), ctypes.byref(rect))
+    monitor = user32.MonitorFromWindow(wintypes.HWND(handle), 2)
+    user32.GetMonitorInfoW(wintypes.HMONITOR(monitor), ctypes.byref(info))
+    full = info.monitor
+    return (rect.left, rect.top, rect.right, rect.bottom) == (full.left, full.top, full.right, full.bottom)
+
+
+def make_fullscreen(before, seconds=15):
+    """Aperta F11 na janela nova: o navegador ignora --start-fullscreen se ja estava aberto."""
+    from ctypes import wintypes
+
+    WM_KEYDOWN, WM_KEYUP, VK_F11 = 0x0100, 0x0101, 0x7A
+    user32 = ctypes.windll.user32
+    limit = time.monotonic() + seconds
+    while time.monotonic() < limit:
+        new = [handle for handle in app_windows() if handle not in before]
+        if new:
+            time.sleep(0.5)  # a janela ainda pode estar entrando em tela cheia sozinha
+            if is_fullscreen(new[0]):
+                return True
+            user32.PostMessageW(wintypes.HWND(new[0]), WM_KEYDOWN, VK_F11, 0x00570001)
+            user32.PostMessageW(wintypes.HWND(new[0]), WM_KEYUP, VK_F11, 0xC0570001 - (1 << 32))
+            time.sleep(1)
+            if is_fullscreen(new[0]):
+                return True
+        time.sleep(0.1)
+    return False
+
+
+def open_window(extra=()):
+    """Tela cheia, sem abas nem barras; sem Chrome/Edge, abre uma aba comum."""
     for exe in (default_browser(), "chrome.exe", "msedge.exe"):
         path = exe and browser_path(exe)
         if path:
-            subprocess.Popen([path, f"--app={URL}", "--window-size=1440,900"])
+            before = app_windows()
+            subprocess.Popen([path, f"--app={URL}", "--start-fullscreen", "--window-size=1440,900", *extra])
+            if not make_fullscreen(before):
+                print("A janela abriu, mas nao entrou em tela cheia.")
             return
     os.startfile(URL)
+
+
+def show_window():
+    """Segundo clique no icone: volta para a janela aberta em vez de criar outra."""
+    from ctypes import wintypes
+
+    opened = app_windows()
+    if not opened:
+        open_window()
+        return
+    user32 = ctypes.windll.user32
+    if user32.IsIconic(wintypes.HWND(opened[0])):
+        user32.ShowWindow(wintypes.HWND(opened[0]), 9)
+    user32.SetForegroundWindow(wintypes.HWND(opened[0]))
 
 
 def main():
@@ -216,7 +298,7 @@ def main():
                 f"A porta {PORT} ja esta em uso, provavelmente pelo dev.ps1. "
                 "Feche as janelas dele e abra de novo."
             )
-        open_window()
+        show_window()
         return
 
     sock = socket.socket()

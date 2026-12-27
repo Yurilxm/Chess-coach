@@ -60,5 +60,8 @@ Thumbs.db
 *.tmp
 *.temp
 *.log
+# Historico local do Jarvis (tem caminhos do computador)
+.jarvis/
+
 # Arquivos temporarios de download
 tmp/

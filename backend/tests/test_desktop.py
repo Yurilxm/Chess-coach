@@ -12,7 +12,7 @@ def client(tmp_path):
     (tmp_path / "assets" / "app.js").write_text("ok")
     (tmp_path / "index.html").write_text("<body><div id='root'></div></body>")
     (tmp_path / "favicon.svg").write_text("<svg/>")
-    return TestClient(desktop.create_app(desktop.Windows(), tmp_path))
+    return TestClient(desktop.create_app(desktop.Windows(), tmp_path), base_url="http://localhost")
 
 
 def test_serve_a_tela_com_o_sinal_de_janela_aberta(client):
@@ -27,6 +27,10 @@ def test_serve_arquivos_e_api_no_mesmo_endereco(client):
     assert client.get("/outro.svg").status_code == 404
     assert client.get("/health").json()["status"] == "ok"
     assert client.post("/play", json={"fen": 1}).status_code == 422
+
+
+def test_recusa_outro_dominio(client):
+    assert client.get("/health", headers={"host": "site-malicioso.com"}).status_code == 400
 
 
 def test_encerra_so_depois_que_todas_as_janelas_fecham(monkeypatch):

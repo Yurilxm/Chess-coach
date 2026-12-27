@@ -217,7 +217,7 @@ function App() {
             )}
           </div>
         ) : (
-          <div className="relative w-full rounded-[32px] bg-white/[0.035] backdrop-blur-2xl ring-1 ring-white/10 shadow-2xl shadow-black/30 p-3 sm:p-5 md:p-8">
+          <div className={`relative w-full ${isBotMode ? 'lg:mt-[max(0px,calc((100vh-996px)/2))]' : 'lg:mt-[max(0px,calc((100vh-904px)/2))]'} rounded-[32px] bg-white/[0.035] backdrop-blur-2xl ring-1 ring-white/10 shadow-2xl shadow-black/30 p-3 sm:p-5 md:p-8`}>
             <div className="flex gap-6 justify-center items-start flex-wrap lg:flex-nowrap">
               <div className="flex gap-3 items-stretch justify-center w-full lg:w-auto lg:flex-1 min-w-0">
                 <EvalBar evaluation={analysis?.evaluation} orientation="vertical" />
